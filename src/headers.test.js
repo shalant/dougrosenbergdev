@@ -21,9 +21,9 @@ test("HSTS has a max-age and no preload or includeSubDomains yet", () => {
 	assert.doesNotMatch(line, /preload|includeSubDomains/i);
 });
 
-test("CSP is Report-Only and never uses unsafe-inline for scripts", () => {
-	assert.match(global, /^\s*Content-Security-Policy-Report-Only: /m);
-	assert.doesNotMatch(global, /^\s*Content-Security-Policy: /m);
+test("CSP is enforced and never uses unsafe-inline for scripts", () => {
+	assert.match(global, /^\s*Content-Security-Policy: .*frame-ancestors 'none'/m);
+	assert.doesNotMatch(global, /Content-Security-Policy-Report-Only/);
 	const scriptSrc = global.match(/script-src ([^;]*);/)?.[1] ?? "";
 	assert.doesNotMatch(scriptSrc, /unsafe-inline|unsafe-eval/);
 });

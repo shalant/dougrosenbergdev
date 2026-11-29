@@ -2,6 +2,19 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## Flaky specs, one-year HSTS, enforced CSP, portrait sizes (2026-11-28, branch `flaky-hsts-csp-portrait-2026-11-28`)
+
+- **Fixed the flaky Firefox contact spec.** A diagnostic caught 2 failures in 80 runs: `pointerdown` landed on Send, the page was still scrolling, and the click landed on the form about 100px away, so nothing submitted. Added `e2e/settle.ts`, which waits for the target to hold still before a click. This was a test timing problem; the form itself was not changed.
+- **Experience tabs spec:** given the same wait, but its failure did not reproduce (0 of 60 before the change), so the shared cause is an assumption.
+- Repeat run of the two specs and the two GA4 submit specs, Firefox: 237 of 240 passed. The 3 failures were Firefox erroring while closing its test context, not assertions.
+- **HSTS raised to 31536000 (1 year).** No `includeSubDomains` or `preload`.
+- **CSP is now enforced** (`Content-Security-Policy`, not Report-Only). Sweeps found no violations, and a deliberate control violation was reported each time: live site (Report-Only) in Chromium, 29 pages in three themes; local `wrangler dev` with the enforced header, Chromium in three themes and Firefox in steel only. WebKit not swept. The contact endpoint was mocked. Cloudflare's analytics beacon is only injected on the live site, so it was covered by the live sweep alone.
+- **Hero portrait:** added a 480px file and made `sizes` match the CSS. At 412px and 1.75 DPR the browser now picks 480w (31 KB; the old settings called for 630w, 55 KB). At 390px and 3 DPR it still picks 840w, which is 143 KB: not changed, worth a look.
+- Full Playwright suite: 402 passed, 48 skipped, 0 failed (4 workers, 60s timeout, temporary config on port 4377). Build, unit tests, `verify-csp`, `verify-js-versions`, `check:colors` and link check passed.
+- **To do after merge:** `curl -I` the live site for both headers, check the console, and send one real contact message.
+- **Noticed, not changed:** `http://dougrosenbergdev.com/` returns 200 instead of redirecting to HTTPS ("Always Use HTTPS" is a Cloudflare dashboard setting).
+- **Correction:** the "known gap" about `public/archive/` scripts breaking this CSP (2026-10-03, below) does not apply. Those files are gitignored, were never deployed, and return 404 live.
+
 ## `/reading` shelf fits a phone, and `llms.txt` lists it (2026-11-26, branch `reading-phone-llms-2026-11-26`)
 
 Fixed the shelf scrolling sideways on phones, which left the C# column off screen (87px of overflow at 390px wide, 117px at 360px). At 700px and narrower the spines now scale with the screen and sit directly in one flex row, with a wider gap between subjects. Wider screens are unchanged. The per-subject boxes are dropped on phones because WebKit did not resize them when a different book started leaning. Added `e2e/reading.spec.ts` "the whole shelf fits" at 360px and 390px, which failed before the fix. Added `/reading` to `public/llms.txt`. Not checked on a real phone; below 360px not checked.

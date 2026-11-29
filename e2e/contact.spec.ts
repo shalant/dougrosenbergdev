@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { settle } from './settle';
 
 // Covers the shared ContactDialog/ContactForm introduced when every mailto:
 // CTA sitewide was swapped for the real /api/contact form - see PORT_TODO.md.
@@ -83,6 +84,7 @@ test.describe('contact success toast', () => {
     await form.locator('#contact-name').fill('Test Person');
     await form.locator('#contact-email').fill('test@example.com');
     await form.locator('#contact-message').fill('Hello there');
+    await settle(form.locator('button[type="submit"]'));
     await form.locator('button[type="submit"]').click();
 
     await expect(page.locator('.contact-toast--visible')).toContainText('Message sent');
@@ -113,6 +115,7 @@ test.describe('contact_form_submit GA4 event', () => {
     await form.locator('#contact-email').fill('test@example.com');
     await form.locator('#contact-message').fill('Hello there');
     if (honeypot) await form.locator('#contact-website').fill(honeypot, { force: true });
+    await settle(form.locator('button[type="submit"]'));
     await form.locator('button[type="submit"]').click();
     await expect(page.locator('.contact-toast--visible')).toContainText('Message sent');
   }

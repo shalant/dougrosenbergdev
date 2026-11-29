@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { settle } from './settle';
 
 test.describe('homepage', () => {
   test('renders the hero with no leftover AI-site chrome', async ({ page }) => {
@@ -257,6 +258,7 @@ test.describe('homepage', () => {
     const items = page.locator('.experience-list__item');
     await expect(items).toHaveCount(4);
     const secondTitle = await items.nth(1).locator('.experience-list__title').textContent();
+    await settle(items.nth(1));
     await items.nth(1).click();
     await expect(page.locator('.experience-detail:not([hidden]) .experience-detail__title')).toHaveText(secondTitle ?? '');
   });

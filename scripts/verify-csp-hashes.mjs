@@ -19,7 +19,7 @@ import { join } from "node:path";
 
 const DIST = "dist";
 const HEADERS_FILE = "public/_headers";
-const CSP_HEADER = "Content-Security-Policy-Report-Only:";
+const CSP_HEADER = "Content-Security-Policy:";
 const WRITE = process.argv.includes("--write");
 
 function* htmlFiles(dir) {

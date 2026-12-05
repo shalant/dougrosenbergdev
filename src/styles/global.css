@@ -4688,7 +4688,6 @@ html[data-theme="light"] .dr-theme-scope .contact-field textarea {
   font-weight: 300;
   color: rgba(var(--text-rgb), 0.55);
   letter-spacing: 0.08em;
-  text-transform: lowercase;
   max-width: 32ch;
   line-height: 1.5;
 }

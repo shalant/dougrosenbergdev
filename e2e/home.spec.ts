@@ -10,6 +10,13 @@ test.describe('homepage', () => {
     await expect(page.locator('.hero-cta')).toHaveCount(0);
   });
 
+  test('the footer tagline keeps the capitals in .NET and ERP', async ({ page }) => {
+    await page.goto('/');
+    const tagline = page.locator('.site-footer__title');
+    await expect(tagline).toContainText('.NET developer building ERP');
+    await expect(tagline).toHaveCSS('text-transform', 'none');
+  });
+
   test('the moving ring and underline hold still under reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');

@@ -15,6 +15,10 @@ Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the
 - **Noticed, not changed:** `http://dougrosenbergdev.com/` returns 200 instead of redirecting to HTTPS ("Always Use HTTPS" is a Cloudflare dashboard setting).
 - **Correction:** the "known gap" about `public/archive/` scripts breaking this CSP (2026-10-03, below) does not apply. Those files are gitignored, were never deployed, and return 404 live.
 
+## `/reading` lists articles (2026-12-05, branch `reading-article-list-2026-12-05`)
+
+Added a linked list of 10 articles Doug is reading (Blazor, accessibility, CSS and Sass) under the shelf, in `articles` in `src/data/papers.json`. A list, not spines: the shelf has no room for 10 more books on a phone. Added an `e2e/reading.spec.ts` spec for the list.
+
 ## `/reading` shelf fits a phone, and `llms.txt` lists it (2026-11-26, branch `reading-phone-llms-2026-11-26`)
 
 Fixed the shelf scrolling sideways on phones, which left the C# column off screen (87px of overflow at 390px wide, 117px at 360px). At 700px and narrower the spines now scale with the screen and sit directly in one flex row, with a wider gap between subjects. Wider screens are unchanged. The per-subject boxes are dropped on phones because WebKit did not resize them when a different book started leaning. Added `e2e/reading.spec.ts` "the whole shelf fits" at 360px and 390px, which failed before the fix. Added `/reading` to `public/llms.txt`. Not checked on a real phone; below 360px not checked.

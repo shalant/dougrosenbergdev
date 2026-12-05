@@ -9,6 +9,36 @@
     { "id": "ux", "name": "UX/UI concepts" },
     { "id": "dotnet", "name": "C# and .NET" }
   ],
+  "articles": {
+    "title": "Articles I'm reading",
+    "groups": [
+      {
+        "name": "Blazor",
+        "links": [
+          { "title": "Fundamentals and render modes", "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/" },
+          { "title": "Component lifecycle and prerendering", "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/components/lifecycle" },
+          { "title": "Rendering performance", "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/performance/rendering" },
+          { "title": "Templated components, RenderFragment and @key", "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/components/templated-components" },
+          { "title": "JavaScript interop", "url": "https://learn.microsoft.com/en-us/aspnet/core/blazor/javascript-interoperability/" }
+        ]
+      },
+      {
+        "name": "Accessibility",
+        "links": [
+          { "title": "Keyboard focus", "url": "https://web.dev/learn/accessibility/focus" },
+          { "title": "Easy checks", "url": "https://www.w3.org/WAI/test-evaluate/preliminary/" },
+          { "title": "What's new in WCAG 2.2", "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/" }
+        ]
+      },
+      {
+        "name": "CSS and Sass",
+        "links": [
+          { "title": "Grid compared with flexbox", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods" },
+          { "title": "Sass basics", "url": "https://sass-lang.com/guide/" }
+        ]
+      }
+    ]
+  },
   "books": [
     {
       "subject": "ai",

@@ -117,6 +117,17 @@ test.describe('/reading', () => {
     });
   }
 
+  test('the article list shows three groups and ten outside links', async ({ page }) => {
+    await page.goto('/reading');
+    await expect(page.locator('.articles h3')).toHaveText(['Blazor', 'Accessibility', 'CSS and Sass']);
+    const links = page.locator('.articles a');
+    await expect(links).toHaveCount(10);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', /^https:/);
+      await expect(link).toBeVisible();
+    }
+  });
+
   test('links inside a panel resolve (posts and the source)',async ({ page, request }) => {
     await page.goto('/reading');
     const hrefs = await page.locator('.paper a[href^="/blog/"]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));

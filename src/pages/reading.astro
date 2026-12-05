@@ -95,6 +95,22 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
           </article>
         ))}
       </div>
+
+      <div class="articles">
+        <h2 class="articles__title">{papers.articles.title}</h2>
+        <div class="articles__groups">
+          {papers.articles.groups.map((g) => (
+            <section>
+              <h3 class="articles__group">{g.name}</h3>
+              <ul class="articles__list">
+                {g.links.map((l) => (
+                  <li><a href={l.url} target="_blank" rel="noopener">{l.title}</a></li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -373,6 +389,55 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
     font-size: 1.1rem;
+  }
+
+  .articles {
+    margin-top: 3rem;
+  }
+
+  .articles__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+    margin: 0 0 1.25rem;
+    padding-bottom: 0;
+    text-align: left;
+    color: var(--heading);
+    animation: none;
+  }
+
+  .articles__title::after {
+    display: none;
+  }
+
+  .articles__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 1.5rem 2rem;
+  }
+
+  .articles__group {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+    color: var(--text);
+  }
+
+  .articles__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .articles__list li { margin-bottom: 0.55rem; }
+
+  .articles__list a {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
   }
 
   @media (max-width: 700px) {

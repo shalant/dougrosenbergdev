@@ -968,4 +968,34 @@ nav {
     overflow: hidden;
   }
 }
+
+/* A sideways phone is too short for one column, and a button below the fold reads as missing:
+   three columns of links put everything on screen at once. */
+@media (max-width: 1080px) and (max-height: 560px) {
+  .nav-items {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.25rem 0;
+  }
+
+  .nav-items li {
+    width: calc(100% / 3);
+  }
+
+  .nav-link {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .nav-items li.nav-cta-mobile-item {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.5rem 1.25rem 0.6rem;
+  }
+
+  .nav-link--cta {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+}
 </style>

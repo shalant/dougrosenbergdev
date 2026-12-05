@@ -99,17 +99,19 @@ async function loadContributions(username: string): Promise<Contributions | null
   }
 }
 
-// Share of the user's own repos by GitHub's primary language label. This is a
+// Share of the user's own repos pushed to in the past year, by GitHub's primary
+// language label, so older coursework doesn't describe current work. This is a
 // count of repos, not bytes of code (that would need one API call per repo).
 async function loadLanguages(username: string): Promise<LanguageShare[] | null> {
   try {
     const tally = new Map<string, number>();
+    const yearAgo = Date.now() - 365 * 24 * 60 * 60 * 1000;
     for (let page = 1; page <= 10; page += 1) {
       const repos = await getJson(
         `https://api.github.com/users/${username}/repos?type=owner&per_page=100&page=${page}`,
       );
       for (const r of repos) {
-        if (r.fork || !r.language) continue;
+        if (r.fork || !r.language || Date.parse(r.pushed_at) < yearAgo) continue;
         tally.set(r.language, (tally.get(r.language) ?? 0) + 1);
       }
       if (repos.length < 100) break;

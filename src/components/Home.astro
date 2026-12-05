@@ -6,7 +6,7 @@ import heroImages from '../data/heroimages.json';
 // Imported from src/assets (not the public/images/ path in heroimages.json) so Astro's
 // build-time image service can generate a real responsive srcset - Lighthouse flagged the
 // portrait at 77% wasted bytes (served 840x1260, displayed as small as 227x340 on mobile).
-import heroPortrait from '../assets/images/DrCorporateHacker.webp';
+import heroPortrait from '../assets/images/doug-rosenberg-portrait.webp';
 
 const hero = heroImages.find((img: { name: string }) => img.name === 'home') ?? heroImages[0];
 
@@ -40,7 +40,7 @@ let letterIndex = 0;
       <div class="hero-divider"></div>
       <p class="hero-subtitle">{aboutMe.heroSubtitle}</p>
       <button type="button" class="hero-inline-cta" data-contact-trigger>get in touch</button>
-      <a class="hero-resume" href="/resume/DouglasRosenbergResumeAugust26.pdf" download target="_blank" rel="noopener">Download r&eacute;sum&eacute;</a>
+      <a class="hero-resume" href="/resume/DouglasRosenbergResumeDecember26.pdf" download target="_blank" rel="noopener">Download r&eacute;sum&eacute;</a>
     </div>
 
     <div class="hero-portrait" id="heroPortrait">

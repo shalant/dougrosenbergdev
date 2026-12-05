@@ -9,8 +9,8 @@ import ContactDialog from './ContactDialog.astro';
         <svg width="300" height="110" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DR Codeworks">
           <defs>
             <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1e3a5f" />
-              <stop offset="100%" stop-color="#1ABC9C" />
+              <stop class="logo-stop-from" offset="0%" stop-color="#1e3a5f" />
+              <stop class="logo-stop-to" offset="100%" stop-color="#1ABC9C" />
             </linearGradient>
             <filter id="hexGlow" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
@@ -27,7 +27,7 @@ import ContactDialog from './ContactDialog.astro';
             </filter>
           </defs>
 
-          <g transform="translate(14, 11)" filter="url(#hexGlow)">
+          <g class="logo-mark" transform="translate(14, 11)" filter="url(#hexGlow)">
             <polygon class="logo-hex" points="38,0 76,22 76,66 38,88 0,66 0,22" fill="url(#hexGrad)" />
             <text x="38" y="48" text-anchor="middle" dominant-baseline="middle" fill="#FFFFFF"
                   font-family="Montserrat, system-ui, sans-serif" font-size="28" font-weight="700"
@@ -264,6 +264,10 @@ import ContactDialog from './ContactDialog.astro';
 }
 
 /* ---- logo ---- */
+/* Steel has one signal colour, so the hexagon runs steel to orange and drops the teal glow. */
+:global(html[data-theme="steel"]) .logo-stop-from { stop-color: var(--steel-deep); }
+:global(html[data-theme="steel"]) .logo-stop-to { stop-color: var(--orange-dark); }
+:global(html[data-theme="steel"]) .logo-mark { filter: none; }
 .logo-section {
   display: flex;
   align-items: center;
@@ -499,25 +503,26 @@ nav {
   gap: 0.5rem;
 }
 
-/* A real filled button, the same treatment as the homepage's own primary button. A <button>
-   (it opens the contact dialog), so the browser chrome needs the explicit resets. */
+/* Outlined since 2026-12-04 so the hero's ringed button leads; hover is only a faint wash.
+   A <button> (it opens the contact dialog), so the browser chrome needs the explicit resets. */
 .nav-cta {
-  padding: 0.55rem 1.15rem;
+  padding: 0.5rem 1.1rem;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--on-accent);
-  background: var(--accent-fill);
-  border: 0;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--accent);
   border-radius: 2px;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
-.nav-cta:hover {
-  background: var(--accent-fill-hover);
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  background: rgba(var(--accent-rgb), 0.18);
 }
 
 .nav-cta:active {

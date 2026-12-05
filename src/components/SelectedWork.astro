@@ -153,6 +153,15 @@ const projects = await Promise.all(siteProperties.featuredWork.map(async ({ slug
     aspect-ratio: auto;
   }
 
+  /* The strip images are small, so the slide counter sits in a corner, not over their middle. */
+  .work-item__frame :global(.wd-project__count-chip) {
+    top: auto;
+    left: auto;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    transform: none;
+  }
+
   .work-item__frame :global(.wd-project__frame-img) {
     object-position: top left;
   }
@@ -200,12 +209,19 @@ const projects = await Promise.all(siteProperties.featuredWork.map(async ({ slug
     font-family: 'Montserrat', sans-serif;
     font-size: 0.95rem;
     color: var(--text);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
+    text-decoration: none;
+    padding-bottom: 0.35rem;
+    background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.35), var(--accent), var(--accent-bright, var(--accent)), var(--accent), rgba(var(--accent-rgb), 0.35)) 0 100% / 200% 2px repeat-x;
+    animation: workUnderline 3s linear infinite;
+  }
+
+  @keyframes workUnderline {
+    to { background-position: 200% 100%; }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .work-all { animation: none; }
+
     .work-item__frame :global(.wd-project__frame-stage) {
       transition: none;
       transform: none !important;

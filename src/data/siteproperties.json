@@ -12,9 +12,9 @@
   "youTube": "",
   "music": "https://www.dougrosenberg.com",
   "featuredWork": [
-    { "slug": "arborkin", "image": "arborkin-tree-dark.webp" },
-    { "slug": "customer-intake-backend", "image": "intake-leads.webp" },
-    { "slug": "hardware-etc", "image": "hardwareetc-products.jpg" },
-    { "slug": "guacamayo-band", "image": "guacamayo-hero.jpg" }
+    { "slug": "arborkin", "image": "arborkin-strip.webp" },
+    { "slug": "customer-intake-backend", "image": "intake-strip.webp" },
+    { "slug": "hardware-etc", "image": "hardwareetc-strip.webp" },
+    { "slug": "guacamayo-band", "image": "guacamayo-strip.webp" }
   ]
 }

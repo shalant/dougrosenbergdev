@@ -14,18 +14,14 @@
     ],
     "bulletGroups": [
       { "from": 0, "title": "Internal ERP" },
-      { "from": 4, "title": "Email platform replacement" },
-      { "from": 6, "title": "Tracking and the public website" }
+      { "from": 2, "title": "Email platform replacement" },
+      { "from": 3, "title": "Tracking and the public website" }
     ],
     "bulletpoints": [
       "Built the ERP-to-Salesforce integration that syncs and reconciles records, working alone.",
-      "Built 50 reports for every department.",
-      "Replaced separate per-department list-view grids with one shared data grid used across 50+ tables.",
-      "Built 10 features, including a staff directory with cascading filters and a two-mode prayer wall.",
-      "Led the evaluation to replace the email marketing platform.",
-      "Narrowed 10 email vendors to 2 finalists. Gathered requirements from Communications and the Salesforce admin, ran sales demos, and scored each vendor on 10 weighted requirements.",
-      "Found and fixed Meta server-side conversion tracking that had been failing silently for about 18 months. Server events now carry the click ID.",
-      "Made five embedded third-party forms visible to GA4. Each form now sends its own event, checked end to end in production with no personal data reaching GA4.",
+      "Built 50 reports for every department, and one shared data grid used across 50+ tables.",
+      "Led the evaluation to replace the email marketing platform, narrowing 10 vendors to 2 finalists on 10 weighted requirements.",
+      "Fixed Meta server-side conversion tracking that had been failing silently for about 18 months, and made five embedded third-party forms visible to GA4.",
       "Product owner for the launch of the new public website. Took requirements from stakeholders and worked with the lead developer to size and prioritize the work."
     ]
   },

@@ -1,6 +1,6 @@
 # dougrosenbergdev.com
 
-Doug Rosenberg's portfolio site — an [Astro](https://astro.build) static build deployed as a [Cloudflare Worker](https://developers.cloudflare.com/workers/): full-stack .NET/Blazor and ERP systems work, plus custom web development for small businesses under [Haxbyte](https://haxbyte.com). This is a port of a previous Blazor WebAssembly version of the same site (see [`PORT_TODO.md`](./PORT_TODO.md) for why, and what changed).
+Doug Rosenberg's portfolio site — an [Astro](https://astro.build) static build deployed as a [Cloudflare Worker](https://developers.cloudflare.com/workers/): full-stack .NET/Blazor and ERP systems work. I also build sites for small businesses and musicians under [Haxbyte](https://haxbyte.com). This is a port of a previous Blazor WebAssembly version of the same site (see [`PORT_TODO.md`](./PORT_TODO.md) for why, and what changed).
 
 See the [write-up](https://dougrosenbergdev.com/blog/rebuilding-musician-site-blazor-to-astro) on a related musician-site rebuild, and the [GEO audit](https://dougrosenbergdev.com/blog/blazor-wasm-geo-audit) that helped motivate moving this site off client-rendered Blazor in the first place.
 
@@ -21,6 +21,7 @@ npm run dev        # dev server at http://localhost:4321
 npm run build       # static build to dist/
 npm run preview     # preview the production build
 npm run test:e2e    # Playwright e2e suite
+npm run test:unit   # node tests: headers, rate limit, palette
 ```
 
 ## Project structure
@@ -34,30 +35,35 @@ src/
 ├── data/          # JSON content — experience, blog posts, case studies, site properties
 ├── styles/
 │   └── global.css # all styles
+├── lib/           # build-time helpers, including jsUrl()
 ├── assets/images/ # images routed through astro:assets for responsive srcset
 └── worker.js      # Cloudflare Worker entry point
 
 e2e/               # Playwright specs
-scripts/
-└── check-links.mjs  # crawls the built site, verifies every internal link/asset resolves
+scripts/           # build checks, IndexNow ping, design-review screenshots
 public/            # static passthrough (fonts, robots.txt, llms.txt, favicons, _headers)
+└── js/            # client scripts; reference them with jsUrl() so caches refresh on change
 ```
 
 ## Testing
 
-- **E2E:** `npm run test:e2e` — Chromium, Mobile Chrome, Firefox, WebKit, Mobile Safari (60 tests total)
+- **E2E:** `npm run test:e2e` — Chromium, Mobile Chrome, Firefox, WebKit, Mobile Safari
+- **Unit:** `npm run test:unit`
+- **Colors:** `npm run check:colors` fails on color literals outside the color-system tokens
+- **CSP hashes:** `npm run verify-csp` after a build (`-- --write` updates `public/_headers`)
+- **Script versions:** `npm run verify-js-versions` after a build
 - **Link integrity:** `node scripts/check-links.mjs` (run against a built `dist/`)
 - **Lighthouse:** `npx lhci autorun` (config in `lighthouserc.json`)
 
-CI (`.github/workflows/e2e.yml`, `lighthouse.yml`) runs both on every PR and on push to `master`.
+CI runs on every PR and on push to `master`: `e2e.yml` builds, then runs the CSP, script-version, unit, color and e2e checks; `lighthouse.yml` builds and runs Lighthouse. The link check is run by hand.
 
 ## Deployment
 
-Live on Cloudflare Workers via `wrangler.jsonc`, serving [dougrosenbergdev.com](https://dougrosenbergdev.com) as a custom domain route (migrated off GitHub Pages 2026-09-10). See [`PORT_TODO.md`](./PORT_TODO.md) for current status.
+Live on Cloudflare Workers via `wrangler.jsonc`, serving [dougrosenbergdev.com](https://dougrosenbergdev.com) as a custom domain route (migrated off GitHub Pages 2026-09-10). Merging to `master` deploys through Cloudflare's git integration; `npm run deploy` is the manual fallback. See [`PORT_TODO.md`](./PORT_TODO.md) for current status.
 
 ## Site links
 
-[Services](https://dougrosenbergdev.com/services) · [Consulting](https://dougrosenbergdev.com/consulting) · [Web Design Portfolio](https://dougrosenbergdev.com/webdesign) · [Blog](https://dougrosenbergdev.com/blog)
+[Blog](https://dougrosenbergdev.com/blog) · [Web Design Portfolio](https://dougrosenbergdev.com/webdesign) · [Services](https://dougrosenbergdev.com/services) · [Consulting](https://dougrosenbergdev.com/consulting)
 
 ## More docs
 

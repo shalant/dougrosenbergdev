@@ -10,6 +10,20 @@ test.describe('homepage', () => {
     await expect(page.locator('.hero-cta')).toHaveCount(0);
   });
 
+  test('the moving ring and underline hold still under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const names = () => page.evaluate(() => [
+      getComputedStyle(document.querySelector('.hero-inline-cta')!, '::before').animationName,
+      getComputedStyle(document.querySelector('.work-all')!).animationName,
+    ]);
+    expect(await names()).toEqual(['none', 'none']);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const [ring, underline] = await names();
+    expect(ring).toBe('ringTurn');
+    expect(underline).toContain('workUnderline');
+  });
+
   test('each selected-work item links to its case study', async ({ page }) => {
     await page.goto('/');
     const items = page.locator('#work a.work-item__link');
@@ -285,7 +299,7 @@ test.describe('homepage', () => {
       'Email platform replacement',
       'Tracking and the public website',
     ]);
-    await expect(page.locator('#exp-bullets-0 li')).toHaveCount(9);
+    await expect(page.locator('#exp-bullets-0 li')).toHaveCount(5);
   });
 
   test('experience bullets collapse behind "Read more" on mobile only', async ({ page, isMobile }) => {

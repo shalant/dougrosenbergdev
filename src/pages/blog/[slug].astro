@@ -78,7 +78,7 @@ const blogPostingLd = {
   dateModified: post.dateModified ?? post.date,
   url: postUrl,
   mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
-  image: post.images?.[0] ? `https://dougrosenbergdev.com${post.images[0]}` : 'https://dougrosenbergdev.com/images/DrCorporateHacker.webp',
+  image: post.images?.[0] ? `https://dougrosenbergdev.com${post.images[0]}` : 'https://dougrosenbergdev.com/images/doug-rosenberg-portrait.webp',
   keywords: post.tags,
   author: { '@id': 'https://dougrosenbergdev.com/#person', name: 'Doug Rosenberg' },
   publisher: { '@id': 'https://dougrosenbergdev.com/#person', name: 'Doug Rosenberg' },

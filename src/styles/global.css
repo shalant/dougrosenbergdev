@@ -1412,14 +1412,50 @@ html.theme-switching::view-transition-new(root) {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--on-accent);
-  background: var(--accent-fill);
-  border: 2px solid var(--accent-fill);
+  position: relative;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid transparent;
   border-radius: 2px;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   animation: fadeInUp 0.8s ease-out 0.55s both;
+}
+
+/* Turning gradient ring (2026-12-04). Drawn on a masked pseudo-element rather
+   than a border-box background so the button's middle stays see-through over
+   the hero pattern. */
+@property --ring-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.hero-inline-cta::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: conic-gradient(from var(--ring-angle), var(--ring-lo, var(--navy)), var(--accent), var(--ring-hi, var(--accent-bright)), var(--accent), var(--ring-lo, var(--navy)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* palette:allow mask shape, never painted */
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* palette:allow mask shape, never painted */
+  mask-composite: exclude;
+  animation: ringTurn 4s linear infinite;
+}
+
+html[data-theme="light"] .hero-inline-cta { --ring-hi: var(--teal); }
+html[data-theme="steel"] .hero-inline-cta { --ring-lo: var(--steel-mid); --ring-hi: var(--steel-bright); }
+
+@keyframes ringTurn {
+  to { --ring-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-inline-cta::before { animation: none; }
 }
 
 /* One understated text link under the single CTA: the resume is the thing a
@@ -1444,8 +1480,7 @@ html.theme-switching::view-transition-new(root) {
 }
 
 .hero-inline-cta:hover {
-  background: var(--accent-fill-hover);
-  border-color: var(--accent-fill-hover);
+  background: rgba(var(--accent-rgb), 0.14);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.35);
 }

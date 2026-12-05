@@ -67,13 +67,13 @@ test.describe('navbar layout', () => {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${where}: horizontal scroll`).toBe(true);
 
         // Each of the five top-level links has one 14px glyph (added 2026-11-17; "reading" made it five on 2026-11-23), and they share one size and weight.
-        await expect(page.locator('.nav-items > li > .nav-link:not(.nav-link--cta) .nav-glyph'), `${where}: glyphs`).toHaveCount(5);
+        await expect(page.locator('.nav-items > li:not(.nav-sheet-only) > .nav-link:not(.nav-link--cta) .nav-glyph'), `${where}: glyphs`).toHaveCount(5);
         const glyphSizes = await page.evaluate(() =>
-          [...document.querySelectorAll('.nav-items .nav-glyph')].map((g) => `${g.getBoundingClientRect().width}x${g.getBoundingClientRect().height}`),
+          [...document.querySelectorAll('.nav-items > li:not(.nav-sheet-only) .nav-glyph')].map((g) => `${g.getBoundingClientRect().width}x${g.getBoundingClientRect().height}`),
         );
         expect(glyphSizes, `${where}: glyphs are not all 14x14`).toEqual(['14x14', '14x14', '14x14', '14x14', '14x14']);
         const looks = await page.evaluate(() =>
-          [...document.querySelectorAll('.nav-items > li > .nav-link:not(.nav-link--cta)')].map((a) => {
+          [...document.querySelectorAll('.nav-items > li:not(.nav-sheet-only) > .nav-link:not(.nav-link--cta)')].map((a) => {
             const c = getComputedStyle(a);
             return `${c.fontSize}/${c.fontWeight}/${c.paddingLeft}`;
           }),
@@ -104,16 +104,40 @@ test.describe('navbar layout', () => {
         expect(logo.x + logo.width, `${where}: logo runs into the ball`).toBeLessThan(toggle.x);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${where}: horizontal scroll`).toBe(true);
 
-        // The sheet opens with the four links and a CTA, and closes again.
+        // The sheet opens with six links (about and skills are sheet-only) and a CTA, and closes again.
         await page.locator('#navToggle').click();
         await expect(page.locator('.nav-items'), `${where}: sheet opens`).toBeVisible();
-        await expect(page.locator('.nav-items > li > .nav-link:not(.nav-link--cta):visible')).toHaveCount(4);
+        await expect(page.locator('.nav-items > li > .nav-link:not(.nav-link--cta):visible')).toHaveCount(6);
         await expect(page.locator('.nav-link--cta')).toBeVisible();
         await page.locator('#navToggle').click();
         await expect(page.locator('.nav-items'), `${where}: sheet closes`).toBeHidden();
       }
     });
   }
+
+  test('phone sheet: covers the hero button, and scrolls to its own on a sideways screen', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.locator('#navToggle').click();
+    await expect
+      .poll(async () => (await box(page, '.nav-items')).height + (await box(page, '.nav-items')).y)
+      .toBeGreaterThan((await box(page, '.hero-inline-cta')).y + (await box(page, '.hero-inline-cta')).height);
+
+    await page.setViewportSize({ width: 740, height: 360 });
+    await page.locator('.nav-link--cta').scrollIntoViewIfNeeded();
+    await expect(page.locator('.nav-link--cta')).toBeInViewport({ ratio: 1 });
+  });
+
+  test('phone sheet: rows animate in, and hold still under reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const rowAnimation = () => page.locator('.nav-items > li').first().evaluate((li) => getComputedStyle(li).animationName);
+    await page.goto('/');
+    await page.locator('#navToggle').click();
+    expect(await rowAnimation()).toContain('sheetRow');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await rowAnimation()).toBe('none');
+  });
 
   // The right-hand section rail uses the same hexagon glyph family as the top nav (2026-11-19):
   // seven glyphs, each with base strokes and exactly one lit part, and the lit part (only) takes

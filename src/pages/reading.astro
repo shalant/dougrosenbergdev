@@ -5,20 +5,19 @@ import Footer from '../components/Footer.astro';
 import papers from '../data/papers.json';
 import { jsUrl } from '../lib/jsUrl';
 
-// Subject order is the spectrum order, left to right (violet, blue, teal, lime). The data file
-// lists the books in shelf order, so the spectrum falls out of the order of `subjects`.
-const subjectIndex: Record<string, number> = Object.fromEntries(papers.subjects.map((s, i) => [s.id, i]));
-// Sorted by subject (stable), so the spines, their groups and the panels all share one order.
-const books = papers.books
-  .map((b) => ({ ...b, c: subjectIndex[b.subject] ?? 0 }))
-  .sort((a, b) => a.c - b.c)
-  .map((b, i) => ({ ...b, i }));
-const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
+// Subject order is the spectrum order, left to right (violet, blue, teal, lime). Each subject is
+// one spine and one panel.
+const shelf = papers.subjects.map((s, i) => ({
+  ...s,
+  i,
+  books: papers.books.filter((b) => b.subject === s.id),
+  articles: papers.articles.filter((a) => a.subject === s.id),
+}));
 ---
 
 <BaseLayout title={`${papers.title} — Doug Rosenberg`} description={papers.description}>
   <Fragment slot="head">
-    {/* Without JavaScript every paper's panel shows, stacked, and the spines are plain links to them. */}
+    {/* Without JavaScript every panel shows, stacked, and the spines are plain links to them. */}
     <noscript><style>.paper{display:block !important}</style></noscript>
   </Fragment>
 
@@ -35,19 +34,17 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
 
   <section class="reading-shelf" id="shelf" data-shelf>
     <div class="reading-container">
-      <div class="shelf" role="group" aria-label="Papers on the shelf">
-        {papers.subjects.map((_, si) => (
+      <div class="shelf" role="group" aria-label="Subjects on the shelf">
+        {shelf.map((c) => (
           <div class="shelf__group">
-            {books.filter((b) => b.c === si).map((b) => (
-              <a
-                class={`spine c${b.c}${b.empty ? ' is-empty' : ''}`}
-                href={`#paper-${b.i}`}
-                aria-controls={`paper-${b.i}`}
-                aria-current={b.i === firstReal ? 'true' : undefined}
-              >
-                {b.spine}
-              </a>
-            ))}
+            <a
+              class={`spine c${c.i}`}
+              href={`#paper-${c.i}`}
+              aria-controls={`paper-${c.i}`}
+              aria-current={c.i === 0 ? 'true' : undefined}
+            >
+              {c.spine}
+            </a>
           </div>
         ))}
       </div>
@@ -57,25 +54,13 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
         <span>{papers.axis.right}</span>
       </div>
 
-      <ul class="shelf-legend" aria-label="Subjects, left to right">
-        {papers.subjects.map((s, i) => (
-          <li class={`c${i}`}><span class="dot" aria-hidden="true"></span>{s.name}</li>
-        ))}
-      </ul>
-
       <div class="papers" aria-live="polite">
-        {books.map((b) => (
-          <article class={`paper c${b.c}${b.i === firstReal ? ' is-current' : ''}`} id={`paper-${b.i}`}>
-            {b.empty ? (
-              <>
-                <p class="paper__subject"><span class="dot" aria-hidden="true"></span>{papers.subjects[b.c].name}</p>
-                <h2 class="paper__title">An empty slot</h2>
-                <p class="paper__text">{b.note}</p>
-              </>
-            ) : (
-              <>
-                <p class="paper__subject"><span class="dot" aria-hidden="true"></span>{papers.subjects[b.c].name}</p>
-                <h2 class="paper__title">{b.title}</h2>
+        {shelf.map((c) => (
+          <article class={`paper c${c.i}${c.i === 0 ? ' is-current' : ''}`} id={`paper-${c.i}`}>
+            <h2 class="paper__title"><span class="dot" aria-hidden="true"></span>{c.name}</h2>
+            {c.books.map((b) => (
+              <section class="book">
+                <h3 class="book__title">{b.title}</h3>
                 <p class="paper__meta">{b.authors}. {b.edition}. <span class="paper__status">{b.status}.</span></p>
                 {b.why && <p class="paper__text">{b.why}</p>}
                 <p class="paper__text">{b.summary}</p>
@@ -90,26 +75,24 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
                 {b.source && (
                   <p class="paper__text"><a class="paper__source" href={b.source.url} target="_blank" rel="noopener">{b.source.label}</a></p>
                 )}
-              </>
+              </section>
+            ))}
+            {c.articles.length > 0 && (
+              <div class="articles">
+                {c.articles.map((g) => (
+                  <section>
+                    <h3 class="articles__group">{g.name}</h3>
+                    <ul class="articles__list">
+                      {g.links.map((l) => (
+                        <li><a href={l.url} target="_blank" rel="noopener">{l.title}</a></li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
             )}
           </article>
         ))}
-      </div>
-
-      <div class="articles">
-        <h2 class="articles__title">{papers.articles.title}</h2>
-        <div class="articles__groups">
-          {papers.articles.groups.map((g) => (
-            <section>
-              <h3 class="articles__group">{g.name}</h3>
-              <ul class="articles__list">
-                {g.links.map((l) => (
-                  <li><a href={l.url} target="_blank" rel="noopener">{l.title}</a></li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
       </div>
     </div>
   </section>
@@ -176,8 +159,7 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
     padding: 2.5rem 0 5rem;
   }
 
-  /* The shelf. Subject color is a mark (the base of each spine, the dashed edge of an empty
-     slot, a soft wash behind the shelf), never the text color, so contrast does not depend on it. */
+  /* The shelf. Subject color is a mark (the base of each spine, a soft wash behind the shelf), never the text color, so contrast does not depend on it. */
   .shelf {
     --spine-h: 12.5rem;
     --spine-w: 54px;
@@ -227,23 +209,13 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
        a book pulled toward the viewer grows from its own baseline and never drifts sideways. */
     transform: perspective(700px) translate3d(0, 0, 0) rotate(0deg);
     transform-origin: 0 100%;
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, color 0.2s ease;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), margin 0.5s ease, box-shadow 0.35s ease, color 0.2s ease;
   }
 
   .shelf__group {
     display: flex;
     align-items: flex-end;
     gap: 7px;
-  }
-
-  .spine.is-empty {
-    background: transparent;
-    border: 1px dashed var(--c);
-    border-bottom: 0;
-    box-shadow: none;
-    color: rgba(var(--text-rgb), 0.7);
-    font-weight: 500;
-    font-size: 0.92rem;
   }
 
   @media (hover: hover) {
@@ -274,8 +246,18 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
     z-index: 1;
   }
 
-  .spine.is-empty[aria-current='true'] {
-    box-shadow: 0 0 0 2px var(--accent), 10px 16px 24px -10px rgba(var(--shadow-rgb), 0.6);
+  /* Choosing a book lifts it, tips it past 30 degrees and lets it settle, while its margin
+     opens so the neighbors slide over. Same function list as the rest states. */
+  .spine[aria-current='true'] {
+    animation: tip 0.9s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+
+  @keyframes tip {
+    0% { transform: perspective(700px) translate3d(0, 0, 0) rotate(0deg); }
+    28% { transform: perspective(700px) translate3d(0, -18px, 40px) rotate(-3deg); }
+    65% { transform: perspective(700px) translate3d(0, 0, 60px) rotate(36deg); }
+    82% { transform: perspective(700px) translate3d(0, 0, 60px) rotate(27deg); }
+    100% { transform: perspective(700px) translate3d(0, 0, 60px) rotate(30deg); }
   }
 
   .shelf-axis {
@@ -284,24 +266,6 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
     margin-top: 0.6rem;
     font-size: 0.8rem;
     color: rgba(var(--text-rgb), 0.7);
-  }
-
-  .shelf-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.5rem;
-    list-style: none;
-    margin: 0.9rem 0 0;
-    padding: 0;
-    font-size: 0.85rem;
-    color: rgba(var(--text-rgb), 0.8);
-  }
-
-  .shelf-legend li,
-  .paper__subject {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
   }
 
   .dot {
@@ -329,18 +293,15 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
     display: block;
   }
 
-  .paper__subject {
-    margin: 0 0 0.6rem;
-    font-size: 0.82rem;
-    color: rgba(var(--text-rgb), 0.75);
-  }
-
   .paper__title {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-weight: 600;
     font-size: clamp(1.7rem, 3.6vw, 2.3rem);
     line-height: 1.1;
-    margin: 0 0 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
     padding-bottom: 0;
     text-align: left;
     color: var(--heading);
@@ -350,6 +311,21 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
   /* The global h2 draws a centered underline bar; this is a panel title, left-aligned. */
   .paper__title::after {
     display: none;
+  }
+
+  .book + .book,
+  .book + .articles {
+    border-top: 1px solid rgba(var(--text-rgb), 0.2);
+    padding-top: 1.25rem;
+  }
+
+  .book__title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    margin: 0 0 0.4rem;
+    color: var(--heading);
   }
 
   .paper__meta {
@@ -392,25 +368,6 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
   }
 
   .articles {
-    margin-top: 3rem;
-  }
-
-  .articles__title {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 600;
-    font-size: clamp(1.7rem, 3.6vw, 2.3rem);
-    margin: 0 0 1.25rem;
-    padding-bottom: 0;
-    text-align: left;
-    color: var(--heading);
-    animation: none;
-  }
-
-  .articles__title::after {
-    display: none;
-  }
-
-  .articles__groups {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
     gap: 1.5rem 2rem;
@@ -441,7 +398,7 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
   }
 
   @media (max-width: 700px) {
-    /* The whole shelf has to fit: all four subjects visible with no sideways scroll. Six spines
+    /* The whole shelf has to fit: all four subjects visible with no sideways scroll. Four spines
        plus the leaning one's margin set the budget, so width follows the screen and the lean
        takes a little less room than on a desktop. */
     .shelf {
@@ -462,6 +419,6 @@ const firstReal = Math.max(0, books.findIndex((b) => !b.empty));
 
   /* Reduced motion keeps the end state (lean, depth, shadow) and drops the slide. */
   @media (prefers-reduced-motion: reduce) {
-    .spine { transition: none; }
+    .spine, .spine[aria-current='true'] { transition: none; animation: none; }
   }
 </style>

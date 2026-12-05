@@ -2,6 +2,10 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## `/reading` spines are subjects (2026-12-05, branch `reading-article-list-2026-12-05`)
+
+Changed the shelf to four spines, one per subject. Each opens a panel with that subject's papers, articles and posts; CSS and Sass sit under UX. Removed the empty slots, the legend and the separate article list. Added a lift-and-tip animation to the chosen book (off with reduced motion).
+
 ## Flaky specs, one-year HSTS, enforced CSP, portrait sizes (2026-11-28, branch `flaky-hsts-csp-portrait-2026-11-28`)
 
 - **Fixed the flaky Firefox contact spec.** A diagnostic caught 2 failures in 80 runs: `pointerdown` landed on Send, the page was still scrolling, and the click landed on the form about 100px away, so nothing submitted. Added `e2e/settle.ts`, which waits for the target to hold still before a click. This was a test timing problem; the form itself was not changed.

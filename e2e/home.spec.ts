@@ -17,6 +17,13 @@ test.describe('homepage', () => {
     await expect(tagline).toHaveCSS('text-transform', 'none');
   });
 
+  test('the light theme shows the résumé link at full strength', async ({ page }) => {
+    await page.goto('/?theme=light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    // An rgb() value with no alpha channel: the 0.85 version failed AA over the pattern on phones.
+    await expect(page.locator('.hero-resume')).toHaveCSS('color', /^rgb[(]/);
+  });
+
   test('the moving ring and underline hold still under reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');

@@ -1479,6 +1479,12 @@ html[data-theme="steel"] .hero-inline-cta { --ring-lo: var(--steel-mid); --ring-
   color: var(--text);
 }
 
+/* Full-strength text in light: at 0.85 the link measured 4.13:1 on a phone where it crosses the
+   darkest part of the background pattern (AA needs 4.5), and this thin italic reads fainter still. */
+html[data-theme="light"] .hero-resume {
+  color: var(--text);
+}
+
 .hero-inline-cta:hover {
   background: rgba(var(--accent-rgb), 0.14);
   transform: translateY(-2px);

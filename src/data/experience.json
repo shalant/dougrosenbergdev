@@ -2,7 +2,7 @@
   {
     "title": "Full-stack .NET software engineer",
     "company": "Friars ERP",
-    "description": "Developer on the Franciscan Friars' internal ERP and public website. Since September 2026, also leading the email platform replacement and moving into product owner for the new public site.",
+    "description": "Developer on the Franciscan Friars' internal ERP and public website. Since September 2026, also leading the email platform replacement and serving as product owner for the new public site.",
     "url": "https://friars.us",
     "icons": "C#, Blazor, ASP.NET, Syncfusion, SQL, Azure",
     "image": "/images/franciscan-friars-badge.webp",
@@ -26,7 +26,7 @@
       "Narrowed 10 email vendors to 2 finalists. Gathered requirements from Communications and the Salesforce admin, ran sales demos, and scored each vendor on 10 weighted requirements.",
       "Found and fixed Meta server-side conversion tracking that had been failing silently for about 18 months. Server events now carry the click ID.",
       "Made five embedded third-party forms visible to GA4. Each form now sends its own event, checked end to end in production with no personal data reaching GA4.",
-      "Product owner for the new public website (in progress). Work with stakeholders to gather requirements."
+      "Product owner for the launch of the new public website. Took requirements from stakeholders and worked with the lead developer to size and prioritize the work."
     ]
   },
   {

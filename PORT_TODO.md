@@ -2,6 +2,10 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## `/reading` spines are subjects (2026-12-05, branch `reading-article-list-2026-12-05`)
+
+Changed the shelf to four spines, one per subject. Each opens a panel with that subject's papers, articles and posts; CSS and Sass sit under UX. Removed the empty slots, the legend and the separate article list. Added a lift-and-tip animation to the chosen book (off with reduced motion).
+
 ## Flaky specs, one-year HSTS, enforced CSP, portrait sizes (2026-11-28, branch `flaky-hsts-csp-portrait-2026-11-28`)
 
 - **Fixed the flaky Firefox contact spec.** A diagnostic caught 2 failures in 80 runs: `pointerdown` landed on Send, the page was still scrolling, and the click landed on the form about 100px away, so nothing submitted. Added `e2e/settle.ts`, which waits for the target to hold still before a click. This was a test timing problem; the form itself was not changed.
@@ -14,6 +18,10 @@ Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the
 - **To do after merge:** `curl -I` the live site for both headers, check the console, and send one real contact message.
 - **Noticed, not changed:** `http://dougrosenbergdev.com/` returns 200 instead of redirecting to HTTPS ("Always Use HTTPS" is a Cloudflare dashboard setting).
 - **Correction:** the "known gap" about `public/archive/` scripts breaking this CSP (2026-10-03, below) does not apply. Those files are gitignored, were never deployed, and return 404 live.
+
+## `/reading` lists articles (2026-12-05, branch `reading-article-list-2026-12-05`)
+
+Added a linked list of 10 articles Doug is reading (Blazor, accessibility, CSS and Sass) under the shelf, in `articles` in `src/data/papers.json`. A list, not spines: the shelf has no room for 10 more books on a phone. Added an `e2e/reading.spec.ts` spec for the list.
 
 ## `/reading` shelf fits a phone, and `llms.txt` lists it (2026-11-26, branch `reading-phone-llms-2026-11-26`)
 

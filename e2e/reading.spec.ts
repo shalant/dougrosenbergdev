@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// /reading (2026-11-23): a small shelf of papers colored by subject. The selected spine
+// /reading (2026-11-23): a shelf with one spine per subject. The selected spine
 // leans 30 degrees while the others stay upright and aligned; its panel shows and the others hide.
 
 test.describe('/reading', () => {
@@ -17,23 +17,23 @@ test.describe('/reading', () => {
     await expect(page.locator('.nav-link[href="/reading"]'), 'the current page is marked in the nav').toHaveClass(/active/);
   });
 
-  test('the shelf has six spines, one leaning, and its panel is the only one showing', async ({ page }) => {
+  test('the shelf has four spines, one leaning, and its panel is the only one showing', async ({ page }) => {
     await page.goto('/reading');
     const spines = page.locator('.spine');
-    await expect(spines).toHaveCount(6);
+    await expect(spines).toHaveCount(4);
     await expect(page.locator('.spine[aria-current="true"]')).toHaveCount(1);
     await expect(page.locator('.paper.is-current')).toHaveCount(1);
-    // Only the current panel is visible, and it is the first real paper, not an empty slot.
+    // Only the current panel is visible, and it is the first subject.
     await expect(page.locator('.paper:visible')).toHaveCount(1);
-    await expect(page.locator('.paper.is-current h2')).toHaveText('GRT: A Purely Rotational Transformer Architecture');
+    await expect(page.locator('.paper.is-current h2')).toHaveText('AI math and theory');
   });
 
   test('pressing a spine leans it 30 degrees, pulls it toward the viewer, straightens the others and swaps the panel', async ({ page }) => {
     await page.goto('/reading');
-    const monad = page.locator('.spine', { hasText: 'Monad Manifesto' });
+    const monad = page.locator('.spine', { hasText: 'C# and .NET' });
     await monad.click();
     await expect(monad).toHaveAttribute('aria-current', 'true');
-    await expect(page.locator('.paper.is-current h2')).toHaveText('Monad Manifesto');
+    await expect(page.locator('.paper.is-current h2')).toHaveText('C# and .NET');
     await expect(page.locator('.paper:visible')).toHaveCount(1);
 
     // Every spine carries a 3D transform (perspective, translate3d, rotate), so read the matrix3d:
@@ -56,7 +56,7 @@ test.describe('/reading', () => {
     await expect.poll(async () => (await depth(monad)) < 0.95, { message: 'the selected spine is pulled toward the viewer' }).toBe(true);
     // Every other spine is upright, and they share one baseline.
     const others = page.locator('.spine:not([aria-current="true"])');
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       expect(await angle(others.nth(i)), `spine ${i} is upright`).toBe(0);
       expect(await depth(others.nth(i)), `spine ${i} stays on the shelf`).toBeCloseTo(1, 5);
     }
@@ -65,20 +65,19 @@ test.describe('/reading', () => {
   });
 
   test('a hash opens that book, and the arrow keys move along the shelf', async ({ page }) => {
-    await page.goto('/reading#paper-4');
-    await expect(page.locator('.paper.is-current h2')).toHaveText('Monad Manifesto');
-    const monad = page.locator('.spine', { hasText: 'Monad Manifesto' });
-    await monad.focus();
+    await page.goto('/reading#paper-3');
+    await expect(page.locator('.paper.is-current h2')).toHaveText('C# and .NET');
+    await page.locator('.spine', { hasText: 'C# and .NET' }).focus();
     await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('.spine[aria-current="true"]')).toHaveText('next: UX/UI');
-    await expect(page.locator('.paper.is-current h2')).toHaveText('An empty slot');
+    await expect(page.locator('.spine[aria-current="true"]')).toHaveText('UX and CSS');
+    await expect(page.locator('.paper.is-current h2')).toHaveText('UX, accessibility and CSS');
   });
 
   test('works without JavaScript: every panel is readable', async ({ browser }) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/reading');
-    await expect(page.locator('.paper:visible')).toHaveCount(6);
+    await expect(page.locator('.paper:visible')).toHaveCount(4);
     await ctx.close();
   });
 
@@ -99,7 +98,7 @@ test.describe('/reading', () => {
       await page.goto('/reading');
       await page.evaluate(() => document.fonts.ready);
       const shelf = page.locator('.shelf');
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 4; i++) {
         await page.locator('.spine').nth(i).dispatchEvent('click');
         const { overflow, outside } = await shelf.evaluate((el) => {
           const box = el.getBoundingClientRect();
@@ -116,6 +115,16 @@ test.describe('/reading', () => {
       }
     });
   }
+
+  test('articles sit in their subject panel: three groups, ten outside links', async ({ page }) => {
+    await page.goto('/reading');
+    await expect(page.locator('.articles h3')).toHaveText(['Accessibility', 'CSS and Sass', 'Blazor']);
+    const links = page.locator('.articles a');
+    await expect(links).toHaveCount(10);
+    for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^https:/);
+    await page.locator('.spine', { hasText: 'UX and CSS' }).click();
+    await expect(page.locator('.paper.is-current .articles a')).toHaveCount(5);
+  });
 
   test('links inside a panel resolve (posts and the source)',async ({ page, request }) => {
     await page.goto('/reading');

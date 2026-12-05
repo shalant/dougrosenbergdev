@@ -115,18 +115,27 @@ test.describe('navbar layout', () => {
     });
   }
 
-  test('phone sheet: covers the hero button, and scrolls to its own on a sideways screen', async ({ page }) => {
+  test('phone sheet: covers the hero button when upright', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto('/');
     await page.locator('#navToggle').click();
     await expect
       .poll(async () => (await box(page, '.nav-items')).height + (await box(page, '.nav-items')).y)
       .toBeGreaterThan((await box(page, '.hero-inline-cta')).y + (await box(page, '.hero-inline-cta')).height);
-
-    await page.setViewportSize({ width: 740, height: 360 });
-    await page.locator('.nav-link--cta').scrollIntoViewIfNeeded();
-    await expect(page.locator('.nav-link--cta')).toBeInViewport({ ratio: 1 });
   });
+
+  // No scrolling before the check: a button that has to be scrolled to reads as missing on a phone.
+  for (const [width, height] of [[640, 300], [800, 300], [915, 360]]) {
+    test(`phone sheet: ${width}x${height} sideways shows every link and the button without scrolling`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await page.locator('#navToggle').click();
+      for (const link of await page.locator('.nav-items > li > .nav-link:visible').all()) {
+        await expect(link).toBeInViewport({ ratio: 1 });
+      }
+      await expect(page.locator('.nav-link--cta')).toBeInViewport({ ratio: 1 });
+    });
+  }
 
   test('phone sheet: rows animate in, and hold still under reduced motion', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });

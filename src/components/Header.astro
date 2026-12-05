@@ -54,6 +54,15 @@ import ContactDialog from './ContactDialog.astro';
           </a>
         </li>
 
+        <li class="nav-sheet-only">
+          <a class="nav-link nav-link--page" href="/#about">
+            <svg class="nav-glyph" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+              <path class="base" d="M1.8 13 V11.4 L7 8.4 L12.2 11.4 V13"/><path class="lit" d="M7 1.2 L9.08 2.4 L9.08 4.8 L7 6 L4.92 4.8 L4.92 2.4 Z"/>
+            </svg>
+            about
+          </a>
+        </li>
+
         <li>
           <a class="nav-link nav-link--page" href="/#experience">
             <svg class="nav-glyph" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
@@ -63,6 +72,15 @@ import ContactDialog from './ContactDialog.astro';
               <path class="lit" style="--i:2" d="M4 0.5 L6.08 1.7 L6.08 4.1 L4 5.3 L1.92 4.1 L1.92 1.7 Z"/>
             </svg>
             experience
+          </a>
+        </li>
+
+        <li class="nav-sheet-only">
+          <a class="nav-link nav-link--page" href="/#technicalskills">
+            <svg class="nav-glyph" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+              <path class="base" d="M4.75 2.45 L7 3.75 L7 6.35 L4.75 7.65 L2.5 6.35 L2.5 3.75 Z M9.25 2.45 L11.5 3.75 L11.5 6.35 L9.25 7.65 L7 6.35 L7 3.75 Z"/><path class="lit" d="M7 6.35 L9.25 7.65 L9.25 10.25 L7 11.55 L4.75 10.25 L4.75 7.65 Z"/>
+            </svg>
+            skills
           </a>
         </li>
 
@@ -303,6 +321,11 @@ nav {
 
 .nav-items li {
   position: relative;
+}
+
+/* Page sections listed only in the phone sheet; on desktop they live under "more". */
+.nav-items .nav-sheet-only {
+  display: none;
 }
 
 .nav-link {
@@ -740,7 +763,16 @@ nav {
      The background is near-opaque (the same --surface-nav-rgb the header uses): real-device
      testing showed backdrop-filter does not reliably render here, so the menu has to read
      correctly whether or not the blur applies. */
+  .nav-items .nav-sheet-only {
+    display: list-item;
+  }
+
   .nav-items {
+    /* Scrolls on short screens: the page behind is scroll-locked while the sheet is open. */
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex-wrap: nowrap;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -779,8 +811,73 @@ nav {
 
   .nav-link {
     --pad-x: 1.5rem;
-    padding: 0.45rem var(--pad-x);
-    font-size: 0.94rem;
+    padding: 0.75rem var(--pad-x);
+    font-size: 1.1rem;
+    gap: 0.7rem;
+  }
+
+  .nav-link .nav-glyph {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Rows in the sheet: a tint and an edge bar ease in on hover, press, focus and for the current
+     section. It replaces the desktop hairline, which a thumb would cover. */
+  .nav-items .nav-link:not(.nav-link--cta) {
+    display: flex;
+    width: 100%;
+    background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(90deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb), 0));
+    background-position: left center, left center;
+    background-origin: border-box;
+    background-size: 3px 0, 0 100%;
+    transition: color 0.3s ease, background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .nav-items .nav-link:not(.nav-link--cta):hover,
+  .nav-items .nav-link:not(.nav-link--cta):active,
+  .nav-items .nav-link:not(.nav-link--cta):focus-visible,
+  .nav-items .nav-link:not(.nav-link--cta).active {
+    background-size: 3px 100%, 100% 100%;
+  }
+
+  .nav-items .nav-link:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* Opening the sheet: rows slide in one after another, and each glyph's lit part switches to
+     the accent just after its row lands. */
+  .nav-items .nav-glyph {
+    --c-lit: var(--accent);
+  }
+
+  .nav-items.active > li {
+    animation: sheetRow 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+  }
+
+  .nav-items.active .nav-glyph .lit {
+    animation: sheetGlyph 0.4s ease calc(var(--d, 0ms) + 0.2s) both;
+  }
+
+  .nav-items > li:nth-child(1) { --d: 95ms; }
+  .nav-items > li:nth-child(2) { --d: 150ms; }
+  .nav-items > li:nth-child(3) { --d: 205ms; }
+  .nav-items > li:nth-child(4) { --d: 260ms; }
+  .nav-items > li:nth-child(5) { --d: 315ms; }
+  .nav-items > li:nth-child(6) { --d: 370ms; }
+  .nav-items > li.nav-cta-mobile-item { --d: 430ms; }
+
+  @keyframes sheetRow {
+    from { opacity: 0; transform: translateX(-28px); }
+  }
+
+  @keyframes sheetGlyph {
+    from { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-items.active > li,
+    .nav-items.active .nav-glyph .lit { animation: none; }
+    .nav-items .nav-link:not(.nav-link--cta) { transition: none; }
   }
 
   .nav-cta-mobile-item {
@@ -790,23 +887,42 @@ nav {
     border-top: 1px solid rgba(var(--accent-rgb), 0.15);
   }
 
-  /* The sheet's own filled button, so it never reads as a second, competing "get in touch"
-     (before the scrim existed, the homepage hero's own button showed through underneath). */
+  /* Outlined with the hero button's turning ring, so the two "get in touch" buttons read as one
+     design (2026-12-04). The ring turns only while the sheet is open. */
   .nav-link--cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
     width: 100%;
-    padding: 0.8rem 1rem;
-    background: var(--accent-fill);
-    border: 2px solid var(--accent-fill);
+    padding: 1.1rem 1rem;
+    background: transparent;
+    border: 2px solid transparent;
     border-radius: 2px;
-    color: var(--on-accent);
-    font-size: 0.78rem;
+    color: var(--text);
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.02em;
   }
+
+  .nav-link--cta::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    border-radius: 2px;
+    pointer-events: none;
+    background: conic-gradient(from var(--ring-angle), var(--ring-lo, var(--navy)), var(--accent), var(--ring-hi, var(--accent-bright)), var(--accent), var(--ring-lo, var(--navy)));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* palette:allow mask shape, never painted */
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* palette:allow mask shape, never painted */
+  }
+
+  .nav-items.active .nav-link--cta::before {
+    animation: ringTurn 4s linear infinite;
+  }
+
+  :global(html[data-theme="light"]) .nav-link--cta { --ring-hi: var(--teal); }
+  :global(html[data-theme="steel"]) .nav-link--cta { --ring-lo: var(--steel-mid); --ring-hi: var(--steel-bright); }
 
   .nav-link--cta::after {
     display: none;
@@ -814,9 +930,12 @@ nav {
 
   .nav-link--cta:hover,
   .nav-link--cta:focus-visible {
-    background: var(--accent-fill-hover);
-    border-color: var(--accent-fill-hover);
-    color: var(--on-accent);
+    background: rgba(var(--accent-rgb), 0.14);
+    color: var(--text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-items.active .nav-link--cta::before { animation: none; }
   }
 
   /* Full-screen scrim behind the sheet. The sheet is only as tall as its content, so without

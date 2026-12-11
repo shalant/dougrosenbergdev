@@ -4,7 +4,7 @@ Working notes for the visual differentiation pass on this port, per feedback tha
 
 ## Subject & audience
 
-Doug Rosenberg: full-stack developer (.NET/Blazor, Angular, React) who also plays in a working band (Guacamayo). Site's job is to earn trust from **freelance/small-business clients** evaluating him for real project work; recruiter attention showing up as a side effect is fine and no longer being deliberately suppressed (see `PORT_TODO.md`'s superseded recruiter-visibility constraint, 2026-09-16). So the design should read as evidence-driven craftsman work, not a generic "hire me" SaaS template.
+Doug Rosenberg: full-stack developer (.NET/Blazor, Angular, React) who also plays in a working band (Guacamayo). The design should read as evidence-driven craftsman work, not a generic SaaS template.
 
 ## Concrete finding: the current hero is the textbook tell
 
@@ -89,7 +89,7 @@ From a harsh live audit that judged the site competent but generic (navy + teal,
 
 ## Job-focused homepage (2026-10-29, same branch)
 
-Doug asked for the site to serve the next full-time developer job (see `career-development/docs/FOCUS_PLAN.md`) and to downplay music. Chosen defaults: an implicit signal only (no "open to roles", no salary, since career strategy stays local and the day-job employer can see public pages), freelance pages kept live but moved under "more", music shrunk.
+Homepage reworked on 2026-10-29: freelance pages moved under "more" and music shrunk. Positioning rules: `career-development/docs/DOUGROSENBERGDEV_POSITIONING.md` (private repo).
 - **Hero:** subtitle describes architecture work (pipelines, integrations, reporting, CI/CD); the single button reads "get in touch" (since 2026-12-04 outlined with a turning gradient ring, and the homepage "all web design work" link has a moving underline; Doug's choice, both still under reduced motion, and the only other moving border is the same ring on the phone menu's "get in touch", turning only while the menu is open; the nav's "get in touch" is outlined so the hero one leads, with a faint tint on hover or focus); a plain "Download resume" text link sits beside it (an inline link, not a second button).
 - **Nav:** work, experience and blog lead. Web design, services and consulting are a "freelance" group in the `more` dropdown. ~~The nav icons stay.~~ Reversed 2026-11-16: the top-nav and dropdown link icons were dropped when Doug picked navbar option 1 (text-only links, one hairline hover/active rule, a three-column grid; see "Navbar" below). The section rail on the right keeps its icons. To bring the icons back, restore the `<svg class="nav-icon">` blocks from the commit before this change and re-add an `.nav-icon` rule in `Header.astro`'s style block. **Reversed again 2026-11-17:** Doug asked for the nav delight back, and a custom set was drawn instead of restoring the old icons (see "Nav glyphs" below).
 

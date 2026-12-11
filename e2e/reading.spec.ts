@@ -116,11 +116,11 @@ test.describe('/reading', () => {
     });
   }
 
-  test('articles sit in their subject panel: three groups, ten outside links', async ({ page }) => {
+  test('articles sit in their subject panel: four groups, sixteen outside links', async ({ page }) => {
     await page.goto('/reading');
-    await expect(page.locator('.articles h3')).toHaveText(['Accessibility', 'CSS and Sass', 'Blazor']);
+    await expect(page.locator('.articles h3')).toHaveText(['Accessibility', 'CSS and Sass', 'Upgrading to .NET 11', 'Blazor']);
     const links = page.locator('.articles a');
-    await expect(links).toHaveCount(10);
+    await expect(links).toHaveCount(16);
     for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^https:/);
     await page.locator('.spine', { hasText: 'UX and CSS' }).click();
     await expect(page.locator('.paper.is-current .articles a')).toHaveCount(5);

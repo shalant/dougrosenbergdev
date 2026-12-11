@@ -31,6 +31,36 @@
   "articles": [
     {
       "subject": "dotnet",
+      "name": "Upgrading to .NET 11",
+      "links": [
+        {
+          "title": "What's new in .NET 11",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview"
+        },
+        {
+          "title": "Breaking changes in .NET 11",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/11"
+        },
+        {
+          "title": "Migrating ASP.NET Core from .NET 10 to 11",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/migration/100-to-110"
+        },
+        {
+          "title": "What's new in .NET 11, a walkthrough (Milan Jovanović)",
+          "url": "https://milanjovanovic.tech/blog/whats-new-dotnet-11"
+        },
+        {
+          "title": "ASP.NET Core in .NET 11 (InfoQ)",
+          "url": "https://www.infoq.com/news/2026/11/asp-net-11-release/"
+        },
+        {
+          "title": "Performance improvements in .NET 11 (.NET Blog)",
+          "url": "https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-11/"
+        }
+      ]
+    },
+    {
+      "subject": "dotnet",
       "name": "Blazor",
       "links": [
         {

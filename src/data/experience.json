@@ -7,6 +7,7 @@
     "icons": "C#, Blazor, ASP.NET, Syncfusion, SQL, Azure",
     "image": "/images/franciscan-friars-badge.webp",
     "detailImage": "/images/franciscan-friars-full.webp",
+    "detailImageDark": "/images/franciscan-friars-full-light.webp",
     "startDate": "2025-02-01",
     "highlights": [
       { "value": "~$100k", "label": "projected annual savings from the email platform replacement, net of year-one costs" },

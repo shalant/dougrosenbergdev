@@ -960,6 +960,12 @@ html.theme-switching::view-transition-new(root) {
   max-height: 72px;
 }
 
+/* A wordmark drawn in dark ink needs a light copy on the dark and steel themes. */
+html:not([data-theme="light"]) .experience-detail__logo--on-light,
+html[data-theme="light"] .experience-detail__logo--on-dark {
+  display: none;
+}
+
 /* Brighten dark logos (SHIFT at index 3, Tackle AI at index 1) */
 .experience-layout:has(> .experience-list [role="tab"]:nth-child(2).active) .experience-detail__logo,
 .experience-layout:has(> .experience-list [role="tab"]:nth-child(4).active) .experience-detail__logo {

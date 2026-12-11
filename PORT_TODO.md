@@ -2,6 +2,24 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## Portfolio case study and .NET 11 reading links (2026-12-10, branch `security-todo-reading-2026-12-10`)
+
+Added `/webdesign/dougrosenbergdev`, a case study of the Angular, Blazor and Astro versions. The Angular screenshots come from the last build in the local, ignored `public/archive/`, with its "Hire Me" button and link hidden for the capture. Added an "Upgrading to .NET 11" group of six links to `/reading`.
+
+Also on this branch: removed the dots that trailed the theme-toggle ball, and added a light-lettered copy of the Friars logo for the dark and steel themes.
+
+## Security review follow-ups (2026-12-10, not started)
+
+From a 2026-12-09 review of this repo. Nothing serious found on the live site.
+
+- [ ] Update dependencies with `npm audit fix` (no `--force`), then run the tests.
+- [ ] `src/worker.js`: return 400 when a contact field is not a string.
+- [ ] `src/worker.js`: tighten email validation (reject `, ; < > "`).
+- [ ] Match the message limit: the form allows 5000 characters, the Worker 4000.
+- [ ] Optional: Turnstile if spam appears (needs a CSP update).
+- [ ] Optional: delete the local, ignored `public/archive/` before any manual deploy.
+- [ ] Optional: add `permissions: contents: read` to both GitHub workflows.
+
 ## `www` redirect added; search and analytics baseline (2026-12-08, branch `search-www-check-2026-12-08`)
 
 **Fixed `www.dougrosenbergdev.com`.** It had no DNS record, so the website link on the GitHub profile (which uses `www`) failed. Added a proxied `A` record `www` → `192.0.2.1` (a reserved placeholder; no server is needed) and the Redirect Rule "Redirect from WWW to root [Template]": `https://www.*` → `https://${1}`, 301, query string preserved. Both are in the Cloudflare dashboard, not in `wrangler.jsonc`. Verified with `curl` against the address 1.1.1.1 returned: `https://www.` and `https://www./blog/?utm_source=test` each 301 to the apex with path and query kept, `http://www.` 301s to `https://www.`, and the apex returns 200. `http://dougrosenbergdev.com/` also now 301s to HTTPS, so both items left open on 2026-11-21 are closed.

@@ -55,7 +55,10 @@ function span(exp: { startDate?: string; endDate?: string }): string {
         return (
           <div class="experience-detail" role="tabpanel" id={`exp-panel-${idx}`} aria-labelledby={`exp-tab-${idx}`} data-index={idx} hidden={idx !== 0}>
             <div class:list={["experience-detail__logo-wrap", { "experience-detail__logo-wrap--wide": !!exp.detailImage }]}>
-              <img src={detailImage} alt={exp.title} class="experience-detail__logo" loading="lazy" />
+              <img src={detailImage} alt={exp.title} class:list={["experience-detail__logo", { "experience-detail__logo--on-light": !!exp.detailImageDark }]} loading="lazy" />
+              {exp.detailImageDark && (
+                <img src={exp.detailImageDark} alt={exp.title} class="experience-detail__logo experience-detail__logo--on-dark" loading="lazy" />
+              )}
             </div>
 
             <h3 class="experience-detail__title">{exp.title}</h3>

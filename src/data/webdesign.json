@@ -680,6 +680,57 @@
           "value": "Design & build"
         }
       ]
+    },
+    {
+      "slug": "dougrosenbergdev",
+      "number": "10",
+      "name": "dougrosenbergdev.com",
+      "industry": "My own portfolio, from Angular to Blazor to Astro",
+      "platform": "Astro",
+      "status": "live",
+      "siteLabel": "dougrosenbergdev.com",
+      "externalUrl": null,
+      "gitHubUrl": "https://github.com/shalant/dougrosenbergdev",
+      "images": [
+        "/images/webdesign/portfolio-astro-home.webp",
+        "/images/webdesign/portfolio-angular-projects.webp"
+      ],
+      "imageCaptions": [
+        "The current site, built with Astro",
+        "The Angular version's project grid: one card per project, tutorials alongside original and client work"
+      ],
+      "beforeImage": "/images/webdesign/portfolio-angular-home.webp",
+      "beforeCaption": "The Angular 14 version, started in December 2022, captured from its last build.",
+      "stack": [
+        "Astro",
+        "Cloudflare Workers"
+      ],
+      "bullets": [
+        "Three versions of one site: Angular, then Blazor WebAssembly, then Astro",
+        "Hand-written CSS in place of a component framework",
+        "A short list of case studies in place of a long grid of project cards"
+      ],
+      "tagline": "The same portfolio built three times, in Angular, Blazor WebAssembly and Astro.",
+      "approach": [
+        "The first version was an Angular 14 app, started in December 2022. It listed every project as a card in one grid, with tutorial builds next to original and client work.",
+        "A Blazor WebAssembly version followed in November 2025. In September 2026 I ported that to Astro, which renders static pages, and moved hosting to Cloudflare Workers.",
+        "Bootstrap was removed along the way in favor of hand-written CSS, and projects are now presented as case studies that explain what was built and why."
+      ],
+      "highlights": [],
+      "facts": [
+        {
+          "label": "Platform",
+          "value": "Astro"
+        },
+        {
+          "label": "Versions",
+          "value": "Three"
+        },
+        {
+          "label": "Role",
+          "value": "Design & build"
+        }
+      ]
     }
   ]
 }

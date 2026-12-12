@@ -17,6 +17,13 @@ test.describe('/reading', () => {
     await expect(page.locator('.nav-link[href="/reading"]'), 'the current page is marked in the nav').toHaveClass(/active/);
   });
 
+  // overflow-x: auto turns overflow-y into auto as well, and the leaning book's bottom corner
+  // dips below the shelf line, which gave the shelf its own vertical scrollbar.
+  test('the shelf has no vertical scrollbar', async ({ page }) => {
+    await page.goto('/reading');
+    await expect(page.locator('.shelf')).toHaveCSS('overflow-y', 'hidden');
+  });
+
   test('the shelf has four spines, one leaning, and its panel is the only one showing', async ({ page }) => {
     await page.goto('/reading');
     const spines = page.locator('.spine');

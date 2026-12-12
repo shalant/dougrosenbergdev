@@ -24,7 +24,7 @@ const { idPrefix = '' } = Astro.props;
     </div>
     <div class="contact-field">
       <label for={`${idPrefix}contact-message`}>Message</label>
-      <textarea id={`${idPrefix}contact-message`} name="message" required maxlength="5000" rows="5"></textarea>
+      <textarea id={`${idPrefix}contact-message`} name="message" required maxlength="4000" rows="5"></textarea>
     </div>
     <!-- Honeypot: hidden from real visitors via off-screen positioning
          (not `hidden`/display:none - some bots skip fields detected via

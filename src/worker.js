@@ -24,6 +24,7 @@
 
 import { EmailMessage } from "cloudflare:email";
 import { isRateLimited } from "./rate-limit.js";
+import { validateContactFields } from "./contact-validation.js";
 
 const CONTACT_TO = "doug.rosenberg@gmail.com";
 const FROM_ADDRESS = "contact@dougrosenbergdev.com";
@@ -50,10 +51,6 @@ function json(data, status = 200) {
 		status,
 		headers: { "Content-Type": "application/json" },
 	});
-}
-
-function isValidEmail(email) {
-	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 // Strips CR/LF so form input (name/email) can never inject extra headers
@@ -144,14 +141,9 @@ async function handleContact(request, env) {
 		return json({ ok: true });
 	}
 
-	if (!name || !email || !message) {
-		return json({ error: "Name, email, and message are required." }, 400);
-	}
-	if (!isValidEmail(email)) {
-		return json({ error: "Enter a valid email address." }, 400);
-	}
-	if (name.length > 200 || email.length > 200 || message.length > 4000) {
-		return json({ error: "One of the fields is too long." }, 400);
+	const problem = validateContactFields({ name, email, message });
+	if (problem) {
+		return json({ error: problem }, 400);
 	}
 
 	const raw = buildRawEmail({ name, email, message });

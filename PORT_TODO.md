@@ -8,17 +8,18 @@ Added `/webdesign/dougrosenbergdev`, a case study of the Angular, Blazor and Ast
 
 Also on this branch: removed the dots that trailed the theme-toggle ball, and added a light-lettered copy of the Friars logo for the dark and steel themes.
 
-## Security review follow-ups (2026-12-10, not started)
+## Security review follow-ups (2026-12-10; done 2026-12-11, branch `security-followups-2026-12-11`)
 
 From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
-- [ ] Update dependencies with `npm audit fix` (no `--force`), then run the tests.
-- [ ] `src/worker.js`: return 400 when a contact field is not a string.
-- [ ] `src/worker.js`: tighten email validation (reject `, ; < > "`).
-- [ ] Match the message limit: the form allows 5000 characters, the Worker 4000.
+- [x] `npm audit fix` (no `--force`): 37 vulnerabilities down to 25, and the critical one is gone. Left: 4 moderate in `astro` (production; the fix is a breaking upgrade) and the rest in dev tooling, mostly `@lhci/cli`. The update changed the inline script output, so the CSP hashes in `public/_headers` went stale; regenerated with `npm run verify-csp -- --write`. Stale hashes would have blocked inline scripts, including the contact form's, once deployed.
+- [x] Contact fields that are not strings now get a 400 instead of throwing, and whitespace-only fields count as empty.
+- [x] Email validation rejects `, ; < > "`.
+- [x] The form's `maxlength` is now 4000 to match the Worker (it was 5000). A test reads the form file so the two cannot drift apart again.
+- [x] `permissions: contents: read` added to both workflows.
+- The checks live in `src/contact-validation.js` (the Worker imports `cloudflare:email`, so it can't be unit-tested directly), with tests in `src/contact-validation.test.js`, added to `test:unit`. The new form-limit test failed against the 5000 form before the fix.
 - [ ] Optional: Turnstile if spam appears (needs a CSP update).
 - [ ] Optional: delete the local, ignored `public/archive/` before any manual deploy.
-- [ ] Optional: add `permissions: contents: read` to both GitHub workflows.
 
 ## `www` redirect added; search and analytics baseline (2026-12-08, branch `search-www-check-2026-12-08`)
 

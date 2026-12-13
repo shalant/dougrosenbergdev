@@ -2,6 +2,10 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## `/reading` shelf rebuilt around subjects and groups (2026-12-12, branch `reading-shelf-groups-2026-12-12`)
+
+Each subject is one spine that opens into a book per paper and article group, with a spectrum key and a five-link cap per group. Replaces the four leaning spines. Details in `DESIGN_NOTES.md`. Open: not checked on the S21 or real Safari; the GRT preprint still has no public link.
+
 ## `/reading` shelf scrollbar (2026-12-12, branch `reading-shelf-scrollbar-2026-12-12`)
 
 Fixed the vertical scrollbar on the shelf. `overflow-x: auto` made the vertical axis `auto` too, and the leaning book's bottom corner dips 30px below the shelf line. The shelf now sets `overflow-y: hidden`; the books look the same. Covered by a spec in `e2e/reading.spec.ts`.

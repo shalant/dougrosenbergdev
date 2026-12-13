@@ -2,6 +2,10 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## `/reading` shelf scrollbar (2026-12-12, branch `reading-shelf-scrollbar-2026-12-12`)
+
+Fixed the vertical scrollbar on the shelf. `overflow-x: auto` made the vertical axis `auto` too, and the leaning book's bottom corner dips 30px below the shelf line. The shelf now sets `overflow-y: hidden`; the books look the same. Covered by a spec in `e2e/reading.spec.ts`.
+
 ## Portfolio case study and .NET 11 reading links (2026-12-10, branch `security-todo-reading-2026-12-10`)
 
 Added `/webdesign/dougrosenbergdev`, a case study of the Angular, Blazor and Astro versions. The Angular screenshots come from the last build in the local, ignored `public/archive/`, with its "Hire Me" button and link hidden for the capture. Added an "Upgrading to .NET 11" group of six links to `/reading`.

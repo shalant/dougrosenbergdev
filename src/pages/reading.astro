@@ -173,6 +173,9 @@ const shelf = papers.subjects.map((s, i) => ({
     min-height: calc(var(--spine-h) + 3rem);
     border-bottom: 6px solid rgba(var(--text-rgb), 0.28);
     overflow-x: auto;
+    /* overflow-x: auto would make this auto too, and the leaning book's bottom corner dips below
+       the shelf line, so the shelf got a vertical scrollbar. */
+    overflow-y: hidden;
     background: linear-gradient(
       90deg,
       rgba(var(--spec-0-rgb), 0.2),

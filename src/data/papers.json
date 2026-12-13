@@ -122,6 +122,7 @@
     {
       "subject": "ai",
       "title": "GRT: A Purely Rotational Transformer Architecture",
+      "spine": "GRT",
       "authors": "Anonymous",
       "edition": "Preprint, under review",
       "status": "Reading",
@@ -131,6 +132,7 @@
     {
       "subject": "systems",
       "title": "The Protection of Information in Computer Systems",
+      "spine": "Protection of Information",
       "authors": "J. H. Saltzer and M. D. Schroeder",
       "edition": "Presented 1973, revised 1974 and 1975",
       "status": "Reading",
@@ -155,6 +157,7 @@
     {
       "subject": "dotnet",
       "title": "Monad Manifesto",
+      "spine": "Monad Manifesto",
       "authors": "Jeffrey P. Snover",
       "edition": "Version 1.2, August 8, 2002",
       "status": "Reading",

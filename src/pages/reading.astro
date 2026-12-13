@@ -6,19 +6,21 @@ import papers from '../data/papers.json';
 import { jsUrl } from '../lib/jsUrl';
 
 // Subject order is the spectrum order, left to right (violet, blue, teal, lime). Each subject is
-// one spine and one panel.
-const shelf = papers.subjects.map((s, i) => ({
-  ...s,
-  i,
-  books: papers.books.filter((b) => b.subject === s.id),
-  articles: papers.articles.filter((a) => a.subject === s.id),
-}));
+// one spine and one panel. The shelf holds one spine per subject however long the lists get; an
+// open subject adds a spine per paper and per article group (public/js/reading.js builds those
+// from the panel), and single articles live only in the panel.
+const shelf = papers.subjects.map((s, i) => {
+  const books = papers.books.filter((b) => b.subject === s.id);
+  const articles = papers.articles.filter((a) => a.subject === s.id);
+  const count = books.length + articles.reduce((n, g) => n + g.links.length, 0);
+  return { ...s, i, books, articles, count, items: `${count} ${count === 1 ? 'item' : 'items'}` };
+});
 ---
 
 <BaseLayout title={`${papers.title} — Doug Rosenberg`} description={papers.description}>
   <Fragment slot="head">
-    {/* Without JavaScript every panel shows, stacked, and the spines are plain links to them. */}
-    <noscript><style>.paper{display:block !important}</style></noscript>
+    {/* Without JavaScript every panel shows, stacked, and the subject spines are plain links to them. */}
+    <noscript><style>.paper{display:block !important} .spectrum{display:none !important}</style></noscript>
   </Fragment>
 
   <Header />
@@ -38,28 +40,42 @@ const shelf = papers.subjects.map((s, i) => ({
         {shelf.map((c) => (
           <div class="shelf__group">
             <a
-              class={`spine c${c.i}`}
+              class={`spine spine--topic c${c.i}`}
               href={`#paper-${c.i}`}
+              data-topic={c.i}
               aria-controls={`paper-${c.i}`}
-              aria-current={c.i === 0 ? 'true' : undefined}
+              aria-expanded="false"
+              aria-label={`${c.name}, ${c.items}`}
+              style={`--w:${Math.round(44 + Math.min(40, c.count * 1.8))}px`}
             >
-              {c.spine}
+              <span class="spine__label">{c.spine}</span>
+              <b class="spine__count">{c.count}</b>
             </a>
           </div>
         ))}
       </div>
 
-      <div class="shelf-axis" aria-hidden="true">
-        <span>{papers.axis.left}</span>
-        <span>{papers.axis.right}</span>
+      <div class="key">
+        <div class="spectrum" role="group" aria-label="Subject key">
+          {shelf.map((c) => (
+            <button type="button" class={`stop c${c.i}`} data-stop={c.i} aria-label={`Open ${c.name}, ${c.items}`}>
+              <span class="hex" aria-hidden="true">{c.count}</span>
+              <span class="stop__name">{c.spine}</span>
+            </button>
+          ))}
+        </div>
+        <div class="shelf-axis" aria-hidden="true">
+          <span>{papers.axis.left}</span>
+          <span>{papers.axis.right}</span>
+        </div>
       </div>
 
       <div class="papers" aria-live="polite">
         {shelf.map((c) => (
           <article class={`paper c${c.i}${c.i === 0 ? ' is-current' : ''}`} id={`paper-${c.i}`}>
             <h2 class="paper__title"><span class="dot" aria-hidden="true"></span>{c.name}</h2>
-            {c.books.map((b) => (
-              <section class="book">
+            {c.books.map((b, k) => (
+              <section class="book" data-group={`b${k}`} data-label={b.spine ?? b.title} data-paper>
                 <h3 class="book__title">{b.title}</h3>
                 <p class="paper__meta">{b.authors}. {b.edition}. <span class="paper__status">{b.status}.</span></p>
                 {b.why && <p class="paper__text">{b.why}</p>}
@@ -79,8 +95,8 @@ const shelf = papers.subjects.map((s, i) => ({
             ))}
             {c.articles.length > 0 && (
               <div class="articles">
-                {c.articles.map((g) => (
-                  <section>
+                {c.articles.map((g, k) => (
+                  <section data-group={`a${k}`} data-label={g.name} data-count={g.links.length}>
                     <h3 class="articles__group">{g.name}</h3>
                     <ul class="articles__list">
                       {g.links.map((l) => (
@@ -159,109 +175,200 @@ const shelf = papers.subjects.map((s, i) => ({
     padding: 2.5rem 0 5rem;
   }
 
-  /* The shelf. Subject color is a mark (the base of each spine, a soft wash behind the shelf), never the text color, so contrast does not depend on it. */
+  /* The shelf is one row at every width: spines narrow to fit and never wrap. The label sits on a
+     solid subject color, so the light theme mixes that color toward the text color to keep the
+     label at 4.5:1 (e2e/reading.spec.ts measures it). */
   .shelf {
-    --spine-h: 12.5rem;
-    --spine-w: 54px;
-    /* Four equal columns, one per subject, so a book's place along the shelf is its place on the
-       spectrum (pure theory on the left, hands-on craft on the right) however few books there are. */
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: end;
-    column-gap: 1.25rem;
-    padding: 2rem 1rem 0;
-    min-height: calc(var(--spine-h) + 3rem);
-    border-bottom: 6px solid rgba(var(--text-rgb), 0.28);
-    overflow-x: auto;
-    /* overflow-x: auto would make this auto too, and the leaning book's bottom corner dips below
-       the shelf line, so the shelf got a vertical scrollbar. */
-    overflow-y: hidden;
-    background: linear-gradient(
-      90deg,
-      rgba(var(--spec-0-rgb), 0.2),
-      rgba(var(--spec-1-rgb), 0.18),
-      rgba(var(--spec-2-rgb), 0.18),
-      rgba(var(--spec-3-rgb), 0.2)
-    );
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    column-gap: 10px;
+    min-height: 19rem;
+    padding-top: 2rem;
   }
 
-  .c0 { --c: var(--spec-0); }
-  .c1 { --c: var(--spec-1); }
-  .c2 { --c: var(--spec-2); }
-  .c3 { --c: var(--spec-3); }
+  .c0, .shelf :global(.c0) { --c: var(--spec-0); }
+  .c1, .shelf :global(.c1) { --c: var(--spec-1); }
+  .c2, .shelf :global(.c2) { --c: var(--spec-2); }
+  .c3, .shelf :global(.c3) { --c: var(--spec-3); }
 
-  .spine {
-    flex: none;
-    width: var(--spine-w);
-    height: var(--spine-h);
-    writing-mode: vertical-rl;
-    padding: 14px 8px;
+  .shelf__group {
     display: flex;
-    align-items: flex-start;
+    align-items: flex-end;
+    flex: 0 1 auto;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  /* :global because the group spines are created by reading.js and carry no scoping attribute. */
+  .shelf :global(.spine) {
+    --h: 15.5rem;
+    --fill: var(--c);
+    position: relative;
+    flex: 0 1 var(--w);
+    width: var(--w);
+    min-width: 0;
+    height: var(--h);
+    overflow: hidden;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 0;
+    border: 0;
+    border-radius: 2px 2px 0 0;
+    background: var(--fill);
+    color: var(--bg);
     text-decoration: none;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-weight: 600;
-    font-size: 1.02rem;
-    color: rgba(var(--text-rgb), 0.85);
-    background: rgba(var(--text-rgb), 0.07);
-    border: 1px solid rgba(var(--text-rgb), 0.2);
-    border-bottom: 0;
-    box-shadow: inset 0 -5px 0 var(--c);
+    font-size: 1.05rem;
+    cursor: pointer;
     /* Every state uses the same function list (perspective, translate3d, rotate), so the browser
        interpolates it cleanly. perspective() is per spine, with its origin at the bottom left, so
        a book pulled toward the viewer grows from its own baseline and never drifts sideways. */
     transform: perspective(700px) translate3d(0, 0, 0) rotate(0deg);
     transform-origin: 0 100%;
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), margin 0.5s ease, box-shadow 0.35s ease, color 0.2s ease;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), margin 0.5s ease, box-shadow 0.35s ease, opacity 0.2s ease;
   }
 
-  .shelf__group {
-    display: flex;
-    align-items: flex-end;
-    gap: 7px;
+  :global(html[data-theme='light']) .shelf :global(.spine) {
+    --fill: color-mix(in srgb, var(--c) 80%, var(--text));
   }
+
+  :global(html[data-theme='light']) .hex {
+    background: color-mix(in srgb, var(--c) 80%, var(--text));
+  }
+
+  .shelf :global(.spine--group) { --h: 12.5rem; --w: 46px; }
+  .shelf :global(.spine--paper) { --h: 14.5rem; --w: 54px; }
+
+  .shelf :global(.spine__label) {
+    min-width: 0;
+    max-height: calc(100% - 34px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .shelf :global(.spine__count) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    writing-mode: horizontal-tb;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  /* A whole subject: two bands and its count. */
+  .shelf .spine--topic::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    height: 10px;
+    border-top: 3px solid var(--bg);
+    border-bottom: 3px solid var(--bg);
+    opacity: 0.7;
+  }
+
+  .shelf .spine--topic .spine__label { max-height: calc(100% - 58px); }
+  .shelf .spine--topic .spine__count { bottom: 30px; }
+  .shelf .spine--topic[aria-expanded='true'] { box-shadow: inset 0 0 0 3px var(--accent); }
 
   @media (hover: hover) {
-    .spine:not([aria-current='true']):hover {
+    .shelf :global(.spine:not([aria-current='true']):hover) {
       transform: perspective(700px) translate3d(0, -8px, 0) rotate(0deg);
-      color: var(--text);
     }
   }
 
-  .spine:focus-visible {
+  .shelf :global(.spine:focus-visible),
+  .stop:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
-  /* The selected book leans at 30 degrees, the logo hexagon's angle, and slides 60px toward the
+  /* The picked book leans at 30 degrees, the logo hexagon's angle, and slides 60px toward the
      viewer on the Z axis, with a shadow cast back onto the shelf. Its margin makes room for the
      lean (half its height, a little more for the Z scale), so the books on either side stay
      upright and aligned. */
-  .spine[aria-current='true'] {
+  .shelf :global(.spine[aria-current='true']) {
+    overflow: visible;
     transform: perspective(700px) translate3d(0, 0, 60px) rotate(30deg);
-    margin-right: calc(var(--spine-h) * 0.5 + 16px);
-    color: var(--text);
+    margin-right: calc(var(--h) * 0.5 + 16px);
     box-shadow:
       0 0 0 2px var(--accent),
-      10px 16px 24px -10px rgba(var(--shadow-rgb), 0.6),
-      inset 0 -5px 0 var(--c);
-    position: relative;
+      10px 16px 24px -10px rgba(var(--shadow-rgb), 0.6);
     z-index: 1;
-  }
-
-  /* Choosing a book lifts it, tips it past 30 degrees and lets it settle, while its margin
-     opens so the neighbors slide over. Same function list as the rest states. */
-  .spine[aria-current='true'] {
     animation: tip 0.9s cubic-bezier(0.3, 0.7, 0.3, 1);
   }
 
-  @keyframes tip {
+  @keyframes -global-tip {
     0% { transform: perspective(700px) translate3d(0, 0, 0) rotate(0deg); }
     28% { transform: perspective(700px) translate3d(0, -18px, 40px) rotate(-3deg); }
     65% { transform: perspective(700px) translate3d(0, 0, 60px) rotate(36deg); }
     82% { transform: perspective(700px) translate3d(0, 0, 60px) rotate(27deg); }
     100% { transform: perspective(700px) translate3d(0, 0, 60px) rotate(30deg); }
   }
+
+  /* Pointing at a subject in the key lights up its books. */
+  .shelf:global(.lit) :global(.spine:not(.is-lit)) { opacity: 0.2; }
+
+  /* The key: the spectrum from theory to craft, a hexagon per subject. */
+  .key { margin-top: 3.25rem; }
+
+  .spectrum {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .spectrum::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 15px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--spec-0), var(--spec-1), var(--spec-2), var(--spec-3));
+  }
+
+  .stop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .hex {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 34px;
+    background: var(--c);
+    color: var(--bg);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    font: 600 0.78rem 'Montserrat', sans-serif;
+    transition: transform 0.25s ease;
+  }
+
+  .stop:hover .hex,
+  .stop:focus-visible .hex { transform: scale(1.2); }
 
   .shelf-axis {
     display: flex;
@@ -294,6 +401,27 @@ const shelf = papers.subjects.map((s, i) => ({
 
   .paper.is-current {
     display: block;
+  }
+
+  /* One paper or group picked on the shelf: the others are hidden, so drop the rules between. */
+  .paper [hidden] { display: none !important; }
+  .paper:global(.is-filtered) .book,
+  .paper:global(.is-filtered) .articles {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .paper :global(.articles__more) {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+    cursor: pointer;
   }
 
   .paper__title {
@@ -401,27 +529,25 @@ const shelf = papers.subjects.map((s, i) => ({
   }
 
   @media (max-width: 700px) {
-    /* The whole shelf has to fit: all four subjects visible with no sideways scroll. Four spines
-       plus the leaning one's margin set the budget, so width follows the screen and the lean
-       takes a little less room than on a desktop. */
-    .shelf {
-      --spine-h: 10rem;
-      --spine-w: clamp(30px, 9.2vw, 46px);
-      display: flex;
-      justify-content: center;
-      column-gap: 3px;
-      padding-inline: 2px;
+    .shelf { column-gap: 5px; }
+    .shelf__group { gap: 2px; }
+    .shelf :global(.spine) { font-size: 0.85rem; }
+    .shelf :global(.spine__count) { font-size: 0.9rem; }
+    /* A lean would push the row out of shape on a narrow screen, so the picked book lifts. */
+    .shelf :global(.spine[aria-current='true']) {
+      overflow: hidden;
+      margin-right: 0;
+      transform: perspective(700px) translate3d(0, -16px, 0) rotate(0deg);
+      animation: none;
     }
-    /* The spines sit directly in the shelf's flex row. With a box per subject, WebKit kept each
-       box's old width when another book started leaning, and the row spilled past the screen. */
-    .shelf__group { display: contents; }
-    .shelf__group + .shelf__group > .spine:first-child { margin-left: 6px; }
-    .spine { padding: 10px 4px; font-size: 0.9rem; }
-    .spine[aria-current='true'] { margin-right: calc(var(--spine-h) * 0.5 + 4px); }
+    .stop { font-size: 0.95rem; }
   }
 
-  /* Reduced motion keeps the end state (lean, depth, shadow) and drops the slide. */
+  /* Reduced motion keeps the end state (lean, depth, shadow) and drops the slide. reading.js skips
+     its own open and close animations too. */
   @media (prefers-reduced-motion: reduce) {
-    .spine, .spine[aria-current='true'] { transition: none; animation: none; }
+    .shelf :global(.spine),
+    .shelf :global(.spine[aria-current='true']),
+    .hex { transition: none; animation: none; }
   }
 </style>

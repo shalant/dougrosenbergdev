@@ -30,6 +30,48 @@
   ],
   "articles": [
     {
+      "subject": "systems",
+      "name": "Releases and deployment",
+      "links": [
+        {
+          "title": "Blue/green deployment (Martin Fowler)",
+          "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+        },
+        {
+          "title": "Staging environments in Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots"
+        },
+        {
+          "title": "Safe deployment practices (Azure Well-Architected)",
+          "url": "https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments"
+        },
+        {
+          "title": "Dev/prod parity (The Twelve-Factor App)",
+          "url": "https://12factor.net/dev-prod-parity"
+        },
+        {
+          "title": "Parallel change (Martin Fowler)",
+          "url": "https://martinfowler.com/bliki/ParallelChange.html"
+        },
+        {
+          "title": "Release engineering (Google SRE book)",
+          "url": "https://sre.google/sre-book/release-engineering/"
+        },
+        {
+          "title": "Continuous Delivery, a book by Jez Humble and David Farley",
+          "url": "https://continuousdelivery.com/"
+        },
+        {
+          "title": "Accelerate, a book by Forsgren, Humble and Kim",
+          "url": "https://itrevolution.com/product/accelerate/"
+        },
+        {
+          "title": "DORA research and yearly reports",
+          "url": "https://dora.dev/"
+        }
+      ]
+    },
+    {
       "subject": "dotnet",
       "name": "Upgrading to .NET 11",
       "links": [

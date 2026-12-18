@@ -41,6 +41,10 @@ From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
 **Next check (early January 2027):** the position for the name queries, and whether Google has recrawled `www`.
 
+## `/reading` gets a releases and deployment group (2026-12-17, branch `reading-deploy-articles-2026-12-17`)
+
+Added nine links as a new article group, "Releases and deployment", under Systems and security in `articles` in `src/data/papers.json`: Fowler's blue/green and parallel change pages, Azure staging slots, Azure Well-Architected safe deployment, Twelve-Factor dev/prod parity, the Google SRE release engineering chapter, the *Continuous Delivery* and *Accelerate* books, and DORA. Books are links, not shelf spines, because they have no reading status or notes yet. All nine URLs returned 200 on 2026-12-17. Updated the two `e2e/reading.spec.ts` specs that count groups and links (4 to 5 groups, 16 to 25 links). The reading specs passed (70) and the build passed; the full suite was not run.
+
 ## `/reading` spines are subjects (2026-12-05, branch `reading-article-list-2026-12-05`)
 
 Changed the shelf to four spines, one per subject. Each opens a panel with that subject's papers, articles and posts; CSS and Sass sit under UX. Removed the empty slots, the legend and the separate article list. Added a lift-and-tip animation to the chosen book (off with reduced motion).

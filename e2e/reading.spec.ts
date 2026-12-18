@@ -109,7 +109,7 @@ test.describe('/reading', () => {
     const page = await ctx.newPage();
     await page.goto('/reading');
     await expect(page.locator('.paper:visible')).toHaveCount(4);
-    await expect(page.locator('.articles a:visible')).toHaveCount(16);
+    await expect(page.locator('.articles a:visible')).toHaveCount(25);
     await ctx.close();
   });
 
@@ -172,11 +172,11 @@ test.describe('/reading', () => {
     }
   });
 
-  test('articles sit in their subject panel: four groups, sixteen outside links', async ({ page }) => {
+  test('articles sit in their subject panel: five groups, twenty-five outside links', async ({ page }) => {
     await page.goto('/reading');
-    await expect(page.locator('.articles h3')).toHaveText(['Accessibility', 'CSS and Sass', 'Upgrading to .NET 11', 'Blazor']);
+    await expect(page.locator('.articles h3')).toHaveText(['Releases and deployment', 'Accessibility', 'CSS and Sass', 'Upgrading to .NET 11', 'Blazor']);
     const links = page.locator('.articles a');
-    await expect(links).toHaveCount(16);
+    await expect(links).toHaveCount(25);
     for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^https:/);
     await topic(page, 'UX and CSS').click();
     await expect(page.locator('.paper.is-current .articles a')).toHaveCount(5);

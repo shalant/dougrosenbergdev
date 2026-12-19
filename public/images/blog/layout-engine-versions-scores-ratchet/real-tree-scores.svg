@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="Montserrat, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="rtTitle rtDesc">
+  <title id="rtTitle">One real 48-person tree, four layouts, three family rules</title>
+  <desc id="rtDesc">Strangers between siblings, spouses between siblings, and the widest half-sibling gap in pixels. The original layout scored 5, 1 and 1200. Version 2 scored 3, 2 and 360. A standard layered-layout baseline scored 2, 0 and 202. Version 3 scored 1, 0 and 240.</desc>
+
+  <rect x="0" y="0" width="800" height="360" rx="16" fill="#2c3e50" />
+  <text x="400" y="44" text-anchor="middle" fill="#eef2f7" font-size="20" font-weight="700">One real 48-person tree, four layouts</text>
+  <text x="400" y="68" text-anchor="middle" fill="rgba(238,242,247,0.7)" font-size="13">Lower is better in every column</text>
+
+  <text x="300" y="112" text-anchor="middle" fill="rgba(238,242,247,0.8)" font-size="13" font-weight="700">Strangers between siblings</text>
+  <text x="470" y="112" text-anchor="middle" fill="rgba(238,242,247,0.8)" font-size="13" font-weight="700">Spouses between siblings</text>
+  <text x="660" y="112" text-anchor="middle" fill="rgba(238,242,247,0.8)" font-size="13" font-weight="700">Widest half-sibling gap (px)</text>
+
+  <g font-size="15" fill="#eef2f7">
+    <rect x="30" y="128" width="740" height="46" rx="8" fill="#1a252f" />
+    <text x="50" y="157">Original layout</text>
+    <text x="300" y="157" text-anchor="middle">5</text>
+    <text x="470" y="157" text-anchor="middle">1</text>
+    <text x="660" y="157" text-anchor="middle">1200</text>
+
+    <rect x="30" y="184" width="740" height="46" rx="8" fill="#1a252f" />
+    <text x="50" y="213">Version 2</text>
+    <text x="300" y="213" text-anchor="middle">3</text>
+    <text x="470" y="213" text-anchor="middle">2</text>
+    <text x="660" y="213" text-anchor="middle">360</text>
+
+    <rect x="30" y="240" width="740" height="46" rx="8" fill="#1a252f" />
+    <text x="50" y="269">Standard layered layout (test baseline)</text>
+    <text x="300" y="269" text-anchor="middle">2</text>
+    <text x="470" y="269" text-anchor="middle" fill="#1abc9c" font-weight="700">0</text>
+    <text x="660" y="269" text-anchor="middle" fill="#1abc9c" font-weight="700">202</text>
+
+    <rect x="30" y="296" width="740" height="46" rx="8" fill="#1a252f" stroke="rgba(26,188,156,0.5)" stroke-width="1.5" />
+    <text x="50" y="325" font-weight="700">Version 3 (17-dec-26)</text>
+    <text x="300" y="325" text-anchor="middle" fill="#1abc9c" font-weight="700">1</text>
+    <text x="470" y="325" text-anchor="middle" fill="#1abc9c" font-weight="700">0</text>
+    <text x="660" y="325" text-anchor="middle">240</text>
+  </g>
+</svg>

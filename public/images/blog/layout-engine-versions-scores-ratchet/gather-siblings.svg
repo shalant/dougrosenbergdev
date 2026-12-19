@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="Montserrat, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="gsTitle gsDesc">
+  <title id="gsTitle">What the version 3 change does to one set of siblings</title>
+  <desc id="gsDesc">Before, a person who is not one of the siblings stands between the first and last of one parent's children. After, the three siblings stand together and that person is moved to just outside the group.</desc>
+
+  <rect x="0" y="0" width="800" height="300" rx="16" fill="#2c3e50" />
+  <text x="400" y="44" text-anchor="middle" fill="#eef2f7" font-size="20" font-weight="700">Keep one parent's children together</text>
+
+  <text x="40" y="118" fill="rgba(238,242,247,0.8)" font-size="14" font-weight="700">Before</text>
+  <line x1="140" y1="112" x2="760" y2="112" stroke="rgba(238,242,247,0.15)" stroke-width="1" />
+  <circle cx="230" cy="112" r="24" fill="#1abc9c" />
+  <circle cx="370" cy="112" r="24" fill="none" stroke="#eef2f7" stroke-width="2" stroke-dasharray="5 4" />
+  <circle cx="510" cy="112" r="24" fill="#1abc9c" />
+  <circle cx="650" cy="112" r="24" fill="#1abc9c" />
+  <text x="370" y="156" text-anchor="middle" fill="#eef2f7" font-size="12">someone else</text>
+
+  <text x="40" y="228" fill="rgba(238,242,247,0.8)" font-size="14" font-weight="700">After</text>
+  <line x1="140" y1="222" x2="760" y2="222" stroke="rgba(238,242,247,0.15)" stroke-width="1" />
+  <circle cx="230" cy="222" r="24" fill="#1abc9c" />
+  <circle cx="370" cy="222" r="24" fill="#1abc9c" />
+  <circle cx="510" cy="222" r="24" fill="#1abc9c" />
+  <circle cx="650" cy="222" r="24" fill="none" stroke="#eef2f7" stroke-width="2" stroke-dasharray="5 4" />
+  <text x="650" y="266" text-anchor="middle" fill="#eef2f7" font-size="12">someone else</text>
+  <text x="370" y="266" text-anchor="middle" fill="#1abc9c" font-size="12">three siblings, unbroken</text>
+</svg>

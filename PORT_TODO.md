@@ -41,6 +41,15 @@ From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
 **Next check (early January 2027):** the position for the name queries, and whether Google has recrawled `www`.
 
+## `/reading` gets three more article groups (2026-12-18, branch `reading-ef-core-groups-2026-12-18`)
+
+Added nine links as three new article groups in `articles` in `src/data/papers.json`:
+- "EF Core and data access" (C# and .NET, 2 links): the Microsoft Learn *Interceptors (EF Core)* page and Fowler's *Unit of Work* page.
+- "Sign-in, cookies and proxies" (C# and .NET, 5 links): RFC 6749 (OAuth 2.0), Google external login in ASP.NET Core, MDN on cookies and SameSite, ASP.NET Core behind proxies and load balancers, MDN on the User-Agent header.
+- "Memory and App Service health" (Systems and security, 2 links): *Linux ate my RAM* and Azure App Service health check.
+
+All nine URLs returned 200 on 2026-12-18. C# and .NET now has 5 spines and Systems and security has 2 groups, so `e2e/reading.spec.ts` expects 8 groups and 34 links in total. An earlier draft of this entry covered only the first group (6 groups, 27 links), which did not match `papers.json`. The e2e suite serves `dist/`, so a stale build shows the old counts: run `npm run build` first. After a rebuild the reading specs pass (70); the full suite was not run.
+
 ## `/reading` gets a releases and deployment group (2026-12-17, branch `reading-deploy-articles-2026-12-17`)
 
 Added nine links as a new article group, "Releases and deployment", under Systems and security in `articles` in `src/data/papers.json`: Fowler's blue/green and parallel change pages, Azure staging slots, Azure Well-Architected safe deployment, Twelve-Factor dev/prod parity, the Google SRE release engineering chapter, the *Continuous Delivery* and *Accelerate* books, and DORA. Books are links, not shelf spines, because they have no reading status or notes yet. All nine URLs returned 200 on 2026-12-17. Updated the two `e2e/reading.spec.ts` specs that count groups and links (4 to 5 groups, 16 to 25 links). The reading specs passed (70) and the build passed; the full suite was not run.

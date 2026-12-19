@@ -128,6 +128,60 @@
       ]
     },
     {
+      "subject": "dotnet",
+      "name": "EF Core and data access",
+      "links": [
+        {
+          "title": "Interceptors (EF Core)",
+          "url": "https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors"
+        },
+        {
+          "title": "Unit of Work (Martin Fowler, Patterns of Enterprise Application Architecture)",
+          "url": "https://martinfowler.com/eaaCatalog/unitOfWork.html"
+        }
+      ]
+    },
+    {
+      "subject": "dotnet",
+      "name": "Sign-in, cookies and proxies",
+      "links": [
+        {
+          "title": "OAuth 2.0 (RFC 6749), see section 10.12 on the state parameter",
+          "url": "https://datatracker.ietf.org/doc/html/rfc6749"
+        },
+        {
+          "title": "Google external login setup in ASP.NET Core",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/security/authentication/social/google-logins"
+        },
+        {
+          "title": "Using HTTP cookies, including SameSite (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+        },
+        {
+          "title": "ASP.NET Core behind proxies and load balancers",
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer"
+        },
+        {
+          "title": "User-Agent header (MDN)",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent"
+        }
+      ]
+    },
+    {
+      "subject": "systems",
+      "name": "Memory and App Service health",
+      "links": [
+        {
+          "title": "Linux ate my RAM",
+          "url": "https://www.linuxatemyram.com/"
+        },
+        {
+          "title": "Health check in Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/monitor-instances-health-check"
+        }
+      ]
+    },
+    {
       "subject": "ux",
       "name": "Accessibility",
       "links": [

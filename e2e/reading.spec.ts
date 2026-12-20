@@ -50,7 +50,7 @@ test.describe('/reading', () => {
     const dotnet = topic(page, 'C# and .NET');
     await dotnet.click();
     await expect(dotnet).toHaveAttribute('aria-expanded', 'true');
-    await expect(books(page).locator('.spine__label')).toHaveText(['Monad Manifesto', 'Upgrading to .NET 11', 'Blazor', 'EF Core and data access', 'Sign-in, cookies and proxies']);
+    await expect(books(page).locator('.spine__label')).toHaveText(['Monad Manifesto', 'Upgrading to .NET 11', 'Blazor', 'My white papers', 'EF Core and data access', 'Sign-in, cookies and proxies']);
     await expect(page.locator('.paper.is-current h2')).toHaveText('C# and .NET');
     await dotnet.click();
     await expect(dotnet).toHaveAttribute('aria-expanded', 'false');
@@ -60,7 +60,7 @@ test.describe('/reading', () => {
     await dotnet.click();
     await dotnet.click();
     await dotnet.click();
-    await expect(books(page)).toHaveCount(5);
+    await expect(books(page)).toHaveCount(6);
     await expect(page.locator('.paper.is-current h2')).toHaveText('C# and .NET');
   });
 
@@ -79,7 +79,7 @@ test.describe('/reading', () => {
     await expect.poll(() => rows(page)).toBe(1);
     // The key brings the whole list back.
     await page.locator('.stop', { hasText: 'C# and .NET' }).click();
-    await expect(page.locator('.paper.is-current [data-group]:visible')).toHaveCount(5);
+    await expect(page.locator('.paper.is-current [data-group]:visible')).toHaveCount(6);
     await expect(page.locator('.spine[aria-current="true"]')).toHaveCount(0);
   });
 
@@ -109,7 +109,7 @@ test.describe('/reading', () => {
     const page = await ctx.newPage();
     await page.goto('/reading');
     await expect(page.locator('.paper:visible')).toHaveCount(4);
-    await expect(page.locator('.articles a:visible')).toHaveCount(34);
+    await expect(page.locator('.articles a:visible')).toHaveCount(37);
     await ctx.close();
   });
 
@@ -172,11 +172,11 @@ test.describe('/reading', () => {
     }
   });
 
-  test('articles sit in their subject panel: eight groups, thirty-four outside links', async ({ page }) => {
+  test('articles sit in their subject panel: nine groups, thirty-seven outside links', async ({ page }) => {
     await page.goto('/reading');
-    await expect(page.locator('.articles h3')).toHaveText(['Releases and deployment', 'Memory and App Service health', 'Accessibility', 'CSS and Sass', 'Upgrading to .NET 11', 'Blazor', 'EF Core and data access', 'Sign-in, cookies and proxies']);
+    await expect(page.locator('.articles h3')).toHaveText(['Releases and deployment', 'Memory and App Service health', 'Accessibility', 'CSS and Sass', 'Upgrading to .NET 11', 'Blazor', 'My white papers', 'EF Core and data access', 'Sign-in, cookies and proxies']);
     const links = page.locator('.articles a');
-    await expect(links).toHaveCount(34);
+    await expect(links).toHaveCount(37);
     for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^https:/);
     await topic(page, 'UX and CSS').click();
     await expect(page.locator('.paper.is-current .articles a')).toHaveCount(5);

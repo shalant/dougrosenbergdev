@@ -129,6 +129,24 @@
     },
     {
       "subject": "dotnet",
+      "name": "My white papers",
+      "links": [
+        {
+          "title": "What @bind really does",
+          "url": "https://github.com/shalant/dougrosenbergdev/blob/master/notes/blazor-white-papers/1-what-bind-really-does.md"
+        },
+        {
+          "title": "The Blazor Server event and render cycle",
+          "url": "https://github.com/shalant/dougrosenbergdev/blob/master/notes/blazor-white-papers/2-blazor-server-event-and-render-cycle.md"
+        },
+        {
+          "title": "Forms, dirty state and validation",
+          "url": "https://github.com/shalant/dougrosenbergdev/blob/master/notes/blazor-white-papers/3-forms-state-and-validation.md"
+        }
+      ]
+    },
+    {
+      "subject": "dotnet",
       "name": "EF Core and data access",
       "links": [
         {

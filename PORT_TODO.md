@@ -41,6 +41,10 @@ From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
 **Next check (early January 2027):** the position for the name queries, and whether Google has recrawled `www`.
 
+## `/reading` gets a "My white papers" group (2026-12-20, branch `notes-blazor-white-papers-2026-12-20`)
+
+Committed Doug's three Blazor study notes to `notes/blazor-white-papers/` (what `@bind` expands to, the Blazor Server event and render cycle, forms and validation) and added them to `/reading` as a C# and .NET article group, "My white papers", between Blazor and EF Core. The three links point at the Markdown on GitHub (`blob/master/notes/...`), so they return 404 until this branch is merged. The group name avoids the word "Blazor" on purpose: the e2e spec picks the Blazor spine with `hasText: 'Blazor'`, which would match two spines. C# and .NET now has 6 spines, so `e2e/reading.spec.ts` expects 9 groups and 37 links in total. The build passed and the reading specs pass (70); the full suite was not run.
+
 ## `/reading` gets three more article groups (2026-12-18, branch `reading-ef-core-groups-2026-12-18`)
 
 Added nine links as three new article groups in `articles` in `src/data/papers.json`:

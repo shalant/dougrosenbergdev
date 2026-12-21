@@ -262,8 +262,8 @@
         "Edit form — relationship pickers with full autocomplete"
       ],
       "stack": [
-        ".NET 10",
-        "C# 13",
+        ".NET 11",
+        "C# 15",
         "Blazor Server",
         "EF Core",
         "MudBlazor",
@@ -278,14 +278,14 @@
         "JS-free tree layout — every node's pixel position computed server-side in C#, no post-render flicker",
         "Custom drag-state ownership bridging JS gestures and Blazor persistence",
         "Invite-only, multi-tenant by design: every family's data is scoped at the service layer, and a cross-tenant test matrix proves it",
-        "~15k lines of C# (plus ~12k of Razor), 18 EF migrations and 633 passing tests including real-browser E2E, shipped to Azure and used by real people"
+        "~18k lines of C# (plus ~13k of Razor), 22 EF migrations and 980 unit and component tests plus 32 real-browser E2E tests, on .NET 11 and shipped to Azure, used by real people"
       ],
       "tagline": "A private, multi-user family tree app — built solo, shipped to Azure, used by real people. Full stack from data model to layout algorithm to auth system.",
       "approach": [
         "ArborKin is a private, invite-only family tree app — not a portfolio demo, a real product with real users adding real relatives. The brief was self-imposed: build something with the same architectural discipline as client work, end to end, alone.",
         "The core design problem was the tree canvas itself: laying out generations so the visual hierarchy is instantly readable, without a JS layout library doing the work. Every node's pixel position is computed in C# before the browser ever paints — the Y-axis is a real birth-year timeline, so generation gaps render proportionally instead of as evenly-spaced rows.",
         "Beyond layout, most of the hard problems were about Blazor Server's specific constraints — SignalR round-trip latency on uploads, re-renders fighting client-side drag state — solved by being deliberate about which layer (C#, JS interop, or the browser itself) owns which piece of behavior.",
-        "The other half of the work was trust. Each family's data is isolated at the service layer, registration is invite-only and fails closed, sessions are revoked when a password or role changes, and every write lands in an audit log. A CI pipeline with branch protection, a disposable-SQL-Server E2E job and a manual deploy gate keeps all of it honest."
+        "The other half of the work was trust. Each family's data is isolated at the service layer, registration is invite-only and fails closed, sessions are revoked when a password or role changes, and every write lands in an audit log. A CI pipeline with branch protection, a disposable-SQL-Server E2E job and a manual deploy gate keeps all of it honest. The app moved to .NET 11 in December 2026."
       ],
       "highlights": [
         {
@@ -311,24 +311,32 @@
         {
           "title": "Drag State Ownership",
           "description": "Blazor re-renders reset dragged element positions mid-gesture. Solution: JS owns the gesture (mousemove updates style.left/top directly), and on mouseup calls a [JSInvokable] method. Blazor stores the result, persists it to localStorage, and restores it on next mount — no conflicts."
+        },
+        {
+          "title": "Layouts That Score Themselves",
+          "description": "The tree layout code is AI-written, so I measure what it draws instead of reading it: crossings, lines through people and sibling-order rules, scored on generated and hand-made families. A ratchet test fails any change that makes a score worse, and each layout version is tagged in git so it can be run again."
+        },
+        {
+          "title": "Roles and an Edit Trail",
+          "description": "Members, Editors and Admins each get only what they need: a Member can change their own record and delete their own uploads, an Editor can edit anyone in the family but not delete or restore people, and an Admin does the rest. Each edit records what it changed, so a mistake can be traced."
         }
       ],
       "facts": [
         {
           "label": "lines of C#",
-          "value": "~15k"
+          "value": "~18k"
         },
         {
           "label": "EF migrations",
-          "value": "18"
+          "value": "22"
         },
         {
           "label": "automated tests",
-          "value": "633"
+          "value": "1,012"
         },
         {
           "label": "E2E tests in real browser",
-          "value": "18"
+          "value": "32"
         },
         {
           "label": "Azure services",

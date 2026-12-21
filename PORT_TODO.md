@@ -41,6 +41,10 @@ From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
 **Next check (early January 2027):** the position for the name queries, and whether Google has recrawled `www`.
 
+## ArborKin case study refreshed (2026-12-20, branch `arborkin-update-2026-12-20`)
+
+Updated the ArborKin entry in `src/data/webdesign.json` from `FamilyTree-repo` as of 2026-12-20. Stack now says .NET 11 and C# 15 (the app was upgraded and deployed on 2026-12-20). The numbers were remeasured: `dotnet test` on Release gave Core 482 and Web 498 passed (7 skipped), 0 failed, so 980 unit and component tests; 32 E2E tests is the repo's own 2026-12-20 record (not rerun here, they need SQL Server), for 1,012 in the fact tile. C# is ~18k lines (non-migration source, 18,341) plus ~13k Razor, and 22 EF migrations (counted by Designer files). Added two highlights, "Layouts That Score Themselves" and "Roles and an Edit Trail" (Member, Editor, Admin, from `CLAUDE.md`: an Editor edits anyone but cannot delete or restore people). Left alone on purpose: the screenshots and captions (no new ones taken), the 2026-08-09 blog post, and the `.NET 10` chip in `TechnicalSkills.astro`, which describes Doug's general skills, not ArborKin. The build passed and `e2e/webdesign.spec.ts` plus `e2e/landmarks.spec.ts` pass (75).
+
 ## `/reading` gets a "My white papers" group (2026-12-20, branch `notes-blazor-white-papers-2026-12-20`)
 
 Committed Doug's three Blazor study notes to `notes/blazor-white-papers/` (what `@bind` expands to, the Blazor Server event and render cycle, forms and validation) and added them to `/reading` as a C# and .NET article group, "My white papers", between Blazor and EF Core. The three links point at the Markdown on GitHub (`blob/master/notes/...`), so they return 404 until this branch is merged. The group name avoids the word "Blazor" on purpose: the e2e spec picks the Blazor spine with `hasText: 'Blazor'`, which would match two spines. C# and .NET now has 6 spines, so `e2e/reading.spec.ts` expects 9 groups and 37 links in total. The build passed and the reading specs pass (70); the full suite was not run.

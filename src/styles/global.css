@@ -1322,6 +1322,8 @@ html[data-theme="light"] .experience-detail__logo--on-dark {
 .hero-section {
   min-height: 100vh;
   min-height: 100dvh;
+  /* Cap the floor on tall screens: a full-height hero left ~200px of empty dark space under the portrait before Selected Work (scored 2026-12-20). Content still grows past it. */
+  min-height: min(100dvh, 52rem);
   background: var(--bg-hero);
   display: flex;
   align-items: center;

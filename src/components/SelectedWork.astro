@@ -166,8 +166,10 @@ const projects = await Promise.all(siteProperties.featuredWork.map(async ({ slug
     object-position: top left;
   }
 
+  /* Top-weighted, not centered: the ArborKin shot has its INVITE button in the top-right corner,
+     and a centered crop of this frame cut it off (scored on 2026-12-11 and 2026-12-20). */
   .work-item--lead .work-item__frame :global(.wd-project__frame-img) {
-    object-position: center;
+    object-position: 50% 0;
   }
 
   .work-item__name {

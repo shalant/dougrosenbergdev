@@ -41,6 +41,10 @@ From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
 **Next check (early January 2027):** the position for the name queries, and whether Google has recrawled `www`.
 
+## `/reading` subtitle loses its emoji; rescore after the new hero (2026-12-21, branch `ui-rescore-emoji-2026-12-21`)
+
+Removed the laughing emoji from the `/reading` subtitle (`papers.json`, now "Yes, I read"). It was a deliberate exception to the no-emoji rule that Doug had asked for; he asked for it removed on 2026-12-21, and `DESIGN_NOTES.md` now says so. The e2e spec only checks for the text "Yes, I read", so it still passes. Re-scored the live homepage after the blazer hero and social image shipped (#137, #138): good cop 93, bad cop 88, logged in `UI_AUDIT_PLAN.md`.
+
 ## Hero portrait swapped to the blazer photo (2026-12-21, branch `hero-portrait-blazer-2026-12-21`)
 
 Replaced the hero portrait (sweater, arms crossed, two code monitors) with a gray-blazer photo in front of a bright window. The old one read as edited in the 2026-12-20 bad-cop score. The new image is a 2:3 crop of a 1000x1000 original, upscaled 1.26x to 840x1260 (`src/assets/images/doug-rosenberg-portrait-blazer.webp`, with a copy in `public/images/` for the `Person` JSON-LD `image` and the blog-post fallback, both repointed). `heroimages.json` alt text now describes the new photo. `global.css` gives `.hero-portrait__img` a tone-down (`--portrait-tone`) and a bottom fade (`--portrait-fade`), both mostly off on the light theme, and the hover/active filters now keep the tone instead of replacing it. Compared as A (old), B (plain), C (fade and tone) in the navy, steel and light themes at 1366 and 390 wide; C chosen. **Left alone:** the social-share image `doug-rosenberg-social.jpg` still shows the old portrait, and the old portrait files stay in the repo. **Not done:** a sharper or larger original would remove the slight upscale softness.

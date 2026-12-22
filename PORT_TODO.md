@@ -41,6 +41,10 @@ From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
 **Next check (early January 2027):** the position for the name queries, and whether Google has recrawled `www`.
 
+## Social-share image matches the blazer portrait (2026-12-21, branch `social-image-blazer-2026-12-21`)
+
+The default `og:image` and `twitter:image` (`BaseLayout.astro`) now use `public/images/doug-rosenberg-social-blazer.jpg`, 1200x630, made from the same blazer photo as the hero (see the hero portrait entry). The photo is square, so it sits at full height in the middle on a blurred, widened copy of its own window background, with soft side edges. A new file name, not an overwrite, so LinkedIn, Slack and X refetch it instead of serving the cached old card; they may still show the old card until their own caches expire (LinkedIn's Post Inspector can force it). The old `doug-rosenberg-social.jpg` stays in the repo, unreferenced. Per-page overrides (blog posts with their own images) are unchanged.
+
 ## Homepage: ArborKin crop and hero gap (2026-12-20, branch `ui-arborkin-crop-hero-gap-2026-12-20`)
 
 Two bad-cop items from the 2026-12-20 score. The Selected Work lead frame (`SelectedWork.astro`) now crops from the top so ArborKin's INVITE button is no longer cut off. The hero (`global.css`, `.hero-section`) has a floor of `min(100dvh, 52rem)` instead of a full screen, which removes most of the empty dark band under the portrait on tall screens (gap below the content, measured at 1366 wide: 141px to 67px at 980 tall, 251px to 67px at 1200 tall, no change at 720). The build passed; `home`, `webdesign` and `landmarks` e2e specs gave 221 passed, 3 skipped and 1 failure (firefox "a first visit gets dark from a dark OS"), which passes on its own, so it looks like a flake under load, not from this change. Not checked: a phone, and the light and steel themes at tall heights beyond the measurement above.

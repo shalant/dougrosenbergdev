@@ -6,7 +6,7 @@ import heroImages from '../data/heroimages.json';
 // Imported from src/assets (not the public/images/ path in heroimages.json) so Astro's
 // build-time image service can generate a real responsive srcset - Lighthouse flagged the
 // portrait at 77% wasted bytes (served 840x1260, displayed as small as 227x340 on mobile).
-import heroPortrait from '../assets/images/doug-rosenberg-portrait.webp';
+import heroPortrait from '../assets/images/doug-rosenberg-portrait-blazer.webp';
 
 const hero = heroImages.find((img: { name: string }) => img.name === 'home') ?? heroImages[0];
 

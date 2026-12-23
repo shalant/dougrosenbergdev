@@ -1078,6 +1078,53 @@ html[data-theme="light"] .experience-detail__logo--on-dark {
   margin: 0 0 0.5rem;
 }
 
+/* On desktop a group heading is a button that folds its bullets (see the
+   script in Experience.astro). Plain text below 861px, where nothing folds. */
+.experience-detail__group-toggle {
+  all: unset;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+}
+
+@media (min-width: 861px) {
+  .experience-detail__group-toggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+
+  .experience-detail__group-toggle::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    opacity: 0.55;
+    transform: translateY(-0.2rem) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .is-folded .experience-detail__group-toggle::after {
+    transform: translateY(-0.05rem) rotate(-45deg);
+  }
+
+  .experience-detail__group-toggle:hover::after {
+    opacity: 1;
+  }
+
+  .experience-detail__group-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .experience-detail__bullets li.is-folded > .experience-detail__bullet-text,
+  .experience-detail__bullets li.is-folded-rest {
+    display: none;
+  }
+}
+
 .experience-detail__bullets li:not(:first-child) > .experience-detail__group {
   margin-top: 0.7rem;
 }
@@ -3945,28 +3992,35 @@ html[data-theme="light"] .skills-layer__items .tech-chip__icon[src$="squarespace
   padding: 0;
   margin: 0;
   max-width: 760px;
-  border-top: 1px solid rgba(var(--brass-rgb), 0.28);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4rem;
+  row-gap: 1.25rem;
 }
 
-/* A ruled list, not four bordered cards: name in the display serif on the
-   left, the fact on the right, a hairline between rows. */
+/* Interests as a loose, stepped pair of columns with no rules: the page already
+   leans on ruled ledgers (About figures, Friars figures, Skills layers), so this
+   section reads differently on purpose. The right column drops a half step. */
 .casual-hobby {
-  display: grid;
-  grid-template-columns: 10rem 1fr;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(var(--brass-rgb), 0.28);
+  display: block;
+}
+
+.casual-hobby:nth-child(even) {
+  margin-top: 2.25rem;
 }
 
 .casual-hobby__name {
+  display: block;
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.5rem;
+  font-size: 1.9rem;
+  line-height: 1.15;
   font-weight: 400;
-  color: rgba(var(--text-rgb), 0.9);
+  color: rgba(var(--text-rgb), 0.92);
 }
 
 .casual-hobby__detail {
+  display: block;
+  margin-top: 0.3rem;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.9rem;
   color: rgba(var(--text-rgb), 0.75);
@@ -3993,7 +4047,8 @@ html[data-theme="light"] .skills-layer__items .tech-chip__icon[src$="squarespace
 }
 
 @media (max-width: 600px) {
-  .casual-hobby { grid-template-columns: 1fr; gap: 0.1rem; }
+  .casual-hobbies { grid-template-columns: 1fr; row-gap: 1.1rem; }
+  .casual-hobby:nth-child(even) { margin-top: 0; }
 }
 
 /* ============================================================================

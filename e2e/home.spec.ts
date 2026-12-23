@@ -316,6 +316,28 @@ test.describe('homepage', () => {
     await expect(page.locator('#exp-bullets-0 li')).toHaveCount(5);
   });
 
+  test('on desktop the Friars groups fold: the first stays open, the others open from their headings', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'folding is desktop only; mobile uses the Read more clamp');
+    await page.goto('/#experience');
+    const bullets = page.locator('#exp-bullets-0 li');
+    const toggles = page.locator('#exp-panel-0 .experience-detail__group-toggle');
+    await expect(toggles).toHaveCount(3);
+    await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggles.nth(1)).toHaveAttribute('aria-expanded', 'false');
+    await expect(bullets.nth(0)).toBeVisible();
+    await expect(bullets.nth(1)).toBeVisible();
+    await expect(bullets.nth(2).locator('.experience-detail__bullet-text')).toBeHidden();
+    await expect(bullets.nth(3).locator('.experience-detail__bullet-text')).toBeHidden();
+    await expect(bullets.nth(4)).toBeHidden();
+    // the headings of folded groups stay visible
+    await expect(page.locator('#exp-panel-0 .experience-detail__group').nth(1)).toBeVisible();
+    await toggles.nth(1).click();
+    await expect(toggles.nth(1)).toHaveAttribute('aria-expanded', 'true');
+    await expect(bullets.nth(2).locator('.experience-detail__bullet-text')).toBeVisible();
+    await toggles.nth(0).click();
+    await expect(bullets.nth(1)).toBeHidden();
+  });
+
   test('experience bullets collapse behind "Read more" on mobile only', async ({ page, isMobile }) => {
     await page.goto('/#experience');
     const panel = page.locator('.experience-detail:not([hidden])');

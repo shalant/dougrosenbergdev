@@ -85,7 +85,7 @@ function span(exp: { startDate?: string; endDate?: string }): string {
                   {exp.bulletGroups?.filter((g: { from: number }) => g.from === i).map((g: { title: string }) => (
                     <h4 class="experience-detail__group">{g.title}</h4>
                   ))}
-                  {bullet}
+                  <span class="experience-detail__bullet-text">{bullet}</span>
                 </li>
               ))}
             </ul>
@@ -165,6 +165,46 @@ function span(exp: { startDate?: string; endDate?: string }): string {
     // Fonts swapping in and viewport changes both shift the items' offsets.
     new ResizeObserver(() => moveIndicator(activeTab())).observe(list);
   }
+
+  // Desktop only: a role with topic groups (Friars) opens with its first group
+  // and folds the others behind their headings, so the panel starts short. The
+  // markup stays one flat list with each heading inside its group's first
+  // bullet, so the existing group and bullet counts hold and the mobile
+  // "Read more" clamp below still sees a single list. Below 861px nothing is
+  // folded and the headings are plain text again.
+  const wide = window.matchMedia('(min-width: 861px)');
+  const foldable = Array.from(document.querySelectorAll<HTMLElement>('.experience-detail__bullets')).flatMap((ul) => {
+    const items = Array.from(ul.children) as HTMLElement[];
+    const starts = items.flatMap((li, i) => (li.querySelector(':scope > .experience-detail__group') ? [i] : []));
+    if (starts.length < 2) return [];
+    return starts.map((start, k) => {
+      const head = items[start];
+      const title = head.querySelector<HTMLElement>(':scope > .experience-detail__group')!;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'experience-detail__group-toggle';
+      button.textContent = title.textContent;
+      title.replaceChildren(button);
+      const group = { head, rest: items.slice(start + 1, starts[k + 1] ?? items.length), button, open: k === 0 };
+      button.addEventListener('click', () => {
+        if (!wide.matches) return;
+        group.open = !group.open;
+        applyFolds();
+      });
+      return group;
+    });
+  });
+  function applyFolds() {
+    foldable.forEach((g) => {
+      const folded = wide.matches && !g.open;
+      g.head.classList.toggle('is-folded', folded);
+      g.rest.forEach((li) => li.classList.toggle('is-folded-rest', folded));
+      if (wide.matches) g.button.setAttribute('aria-expanded', String(!folded));
+      else g.button.removeAttribute('aria-expanded');
+    });
+  }
+  wide.addEventListener('change', applyFolds);
+  applyFolds();
 
   // Mobile only (the clamp and the button are both scoped to the 860px
   // breakpoint in CSS): bullets start cut to the first one with an ellipsis

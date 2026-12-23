@@ -41,6 +41,10 @@ From a 2026-12-09 review of this repo. Nothing serious found on the live site.
 
 **Next check (early January 2027):** the position for the name queries, and whether Google has recrawled `www`.
 
+## Touch-target padding and a portrait edge tint (2026-12-22, branch `ui-tap-targets-portrait-bg-2026-12-22`)
+
+From a 390px pass over the live homepage (page, menu, contact dialog; no sideways scroll, no console errors). **Tap targets:** on coarse pointers (`@media (pointer: coarse)` at the end of `global.css`) the small text links get vertical padding that grows the hit area with no layout change, apart from the footer links, which take real padding and no gap. Measured on a 390 phone: footer links 15 to 31px, "Download résumé" 24 to 40, "all web design work" 25 to 33, "More at dougrosenberg.com" 18 to 34, "Visit Friars ERP" 16 to 32; desktop heights unchanged. Left alone: the mobile "Read more" button (28px; its own rule has an underline border that padding would move) and the footer "get in touch" button (29px, already a bordered button). **Portrait:** `.hero-portrait__tilt::after` adds a multiply vignette in the theme's `--surface-rgb` that tints the photo's bright window background on navy and steel and leaves the face clear; off on light. **Not done:** a shorter About lead (waiting for Doug to pick wording), and no rescore yet.
+
 ## `/reading` subtitle loses its emoji; rescore after the new hero (2026-12-21, branch `ui-rescore-emoji-2026-12-21`)
 
 Removed the laughing emoji from the `/reading` subtitle (`papers.json`, now "Yes, I read"). It was a deliberate exception to the no-emoji rule that Doug had asked for; he asked for it removed on 2026-12-21, and `DESIGN_NOTES.md` now says so. The e2e spec only checks for the text "Yes, I read", so it still passes. Re-scored the live homepage after the blazer hero and social image shipped (#137, #138): good cop 93, bad cop 88, logged in `UI_AUDIT_PLAN.md`.

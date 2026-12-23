@@ -5089,6 +5089,26 @@ html[data-theme="light"] .dr-theme-scope .site-footer__cta:hover {
   transition: transform 0.5s var(--ease-swing);
 }
 
+/* Tints the blazer photo's bright window background toward the page color on the dark themes,
+   leaving the face and jacket clear. A multiply vignette, not a filter on the image, so skin
+   tones stay put. Off on light, where the cream page already matches that background. The mask
+   keeps the tint inside the photo's own faded shape. */
+.hero-portrait__tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: radial-gradient(ellipse 62% 58% at 50% 40%, transparent 55%, rgba(var(--surface-rgb), 0.55) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+}
+
+html[data-theme="light"] .hero-portrait__tilt::after {
+  display: none;
+}
+
 /* Section h2 underlines draw out from the center after the heading lands.
    clip-path, not scale: the bar is already positioned with a transform. */
 h2::after {
@@ -5857,5 +5877,28 @@ html[data-theme="steel"] .hero-section::after {
 
   .navbar-wrapper.scrolled {
     background: rgba(var(--surface-nav-rgb), 0.94) !important;
+  }
+}
+
+/* Touch screens: grow the hit area of small text links to about 31-44px. Vertical padding
+   on an inline link adds hit area and no layout height; the negative margin cancels it on the
+   block and inline-block ones. The footer links are in a column with their own margin rules,
+   so they take real padding (and no gap) instead, which makes their hit areas touch without
+   overlapping. */
+@media (pointer: coarse) {
+  .hero-resume,
+  .work-all,
+  .music-more,
+  .experience-detail__link {
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+  }
+
+  .site-footer__links {
+    gap: 0;
+  }
+
+  .site-footer__login {
+    padding-block: 0.5rem;
   }
 }

@@ -2,6 +2,10 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## Old Blazor URLs redirected (2026-12-22, branch `redirect-old-blazor-urls-2026-12-22`)
+
+Search Console (checked 2026-12-22) listed 3 URLs as 404 and 2 as redirect errors. Of those, `/services`, `/consulting` and `/blog` were stale: last crawled Aug-Sep 2026, and now 301 to their trailing-slash form and return 200. The real 404s were `/about` and `/portfolio`, routes of the old Blazor site. `src/worker.js` now 301s `/about` and `/portfolio` (with and without trailing slash) to `/`, beside the existing `/previous` and `/archive` rule. The two `noindex` pages are `admin.dougrosenbergdev.com` (home and login), which is deliberate. Verified: `npm run build`, and `npx wrangler dev` plus `curl` showing 301 to `/` for all four paths while `/archive`, `/services/` and `/` are unchanged. Not verified live until the merge deploys. **After merge:** in Search Console, "Validate fix" on the 404 and redirect-error groups (Doug's account action). Bing Webmaster Tools showed no recommendations for this site.
+
 ## `/reading` shelf rebuilt around subjects and groups (2026-12-12, branch `reading-shelf-groups-2026-12-12`)
 
 Each subject is one spine that opens into a book per paper and article group, with a spectrum key and a five-link cap per group. Replaces the four leaning spines. Details in `DESIGN_NOTES.md`. Open: not checked on the S21 or real Safari; the GRT preprint still has no public link.

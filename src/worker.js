@@ -182,7 +182,14 @@ export default {
 		// The old-portfolio /archive page (an iframe of an Angular build that was
 		// never ported over) was retired; /previous and /archive both go home with
 		// a real 301 so any old links or indexed URLs consolidate on the homepage.
-		if (["/previous", "/previous/", "/archive", "/archive/"].includes(url.pathname)) {
+		// /about and /portfolio were routes of the old Blazor site (Search Console
+		// still listed them as 404s on the www host in 2026-12); the homepage now
+		// holds both sections, so they get the same 301.
+		if (
+			["/previous", "/previous/", "/archive", "/archive/", "/about", "/about/", "/portfolio", "/portfolio/"].includes(
+				url.pathname,
+			)
+		) {
 			return Response.redirect(new URL("/", url.origin), 301);
 		}
 

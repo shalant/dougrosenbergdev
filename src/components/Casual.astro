@@ -21,11 +21,13 @@ const icons: Record<string, string> = {
     <div class="casual-header">
       <h2 class="casual-heading">When I'm Not Coding</h2>
       <SectionDivider />
-      {casual.detailOrQuote && <blockquote class="casual-quote">{casual.detailOrQuote}</blockquote>}
     </div>
 
     <div class="casual-body">
-      <p class="casual-description">{casual.description}</p>
+      <div class="casual-lead">
+        <p class="casual-description">{casual.description}</p>
+        {casual.detailOrQuote && <p class="casual-kicker">{casual.detailOrQuote}</p>}
+      </div>
 
       <ul class="casual-hobbies">
         {casual.hobbies.map((hobby: { name: string; detail?: string; icon?: string }) => (

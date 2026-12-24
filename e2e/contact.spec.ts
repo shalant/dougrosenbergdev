@@ -34,6 +34,32 @@ test.describe('shared contact dialog', () => {
     await expect(dialog).toBeHidden();
   });
 
+  test('a click outside the panel closes the dialog, a click inside or a drag that ends outside does not', async ({ page }) => {
+    await page.goto('/consulting');
+    await openContactDialogFromHeader(page);
+    const dialog = page.locator('#contactDialog');
+    await expect(dialog).toBeVisible();
+    const box = (await dialog.boundingBox())!;
+
+    // Inside, on the panel's own padding: stays open.
+    await page.mouse.click(box.x + 6, box.y + 6);
+    await expect(dialog).toBeVisible();
+
+    // Pressed in a field, released on the backdrop (a text-selection drag): stays open.
+    const field = page.locator('#dialog-contact-name');
+    await field.fill('abc');
+    const f = (await field.boundingBox())!;
+    await page.mouse.move(f.x + 20, f.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(3, 3, { steps: 4 });
+    await page.mouse.up();
+    await expect(dialog).toBeVisible();
+
+    // A real click on the backdrop closes it.
+    await page.mouse.click(3, 3);
+    await expect(dialog).toBeHidden();
+  });
+
   test('every former mailto CTA opens the same dialog instead of linking out', async ({ page }) => {
     await page.goto('/services');
     const triggers = page.locator('[data-contact-trigger]');

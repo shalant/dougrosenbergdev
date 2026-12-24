@@ -1733,7 +1733,7 @@ html[data-theme="light"] .dr-theme-scope .wd-case__shot figcaption {
 }
 
 /* Subtle radial glow bloom — kept deliberately quiet (0.22 peak opacity, a
-   half-degree of tilt) rather than the stronger version demoed earlier.
+   1.5% scale) rather than the stronger version demoed earlier.
    Hover/active target the container, not just the <img>, so the glow's
    extended radius (inset: -12%) is part of the hit area too. */
 .hero-portrait::before {
@@ -1780,7 +1780,7 @@ html[data-theme="light"] .hero-portrait__img {
     transform: scale(1);
   }
   .hero-portrait:hover .hero-portrait__img {
-    transform: scale(1.02) rotate(-0.5deg);
+    transform: scale(1.015);
     filter: var(--portrait-tone) drop-shadow(0 28px 60px rgba(var(--accent-rgb), 0.2));
   }
 }
@@ -1793,7 +1793,7 @@ html[data-theme="light"] .hero-portrait__img {
 }
 
 .hero-portrait:active .hero-portrait__img {
-  transform: scale(0.99) rotate(0.5deg);
+  transform: scale(0.99);
   filter: var(--portrait-tone) drop-shadow(0 14px 32px rgba(var(--accent-rgb), 0.24));
 }
 
@@ -5141,13 +5141,35 @@ html[data-theme="light"] .dr-theme-scope .site-footer__cta:hover {
   }
 }
 
-/* Portrait leans toward the pointer (public/js/motion.js sets the angles on
-   desktop only). Its own layer, so the hover scale on the img still works. */
+/* Pointer parallax (public/js/motion.js sets --px and --py, -1 to 1, on the hero; desktop
+   pointers only). Three depths: the grid layer moves least, the arches more, and the photo
+   the other way, so the layers slide against each other. Translate only (no rotation or
+   perspective: the earlier tilt bent the photo). The photo is its own layer, so the hover
+   scale on the img still works. Without the script the variables are unset and nothing moves. */
 .hero-portrait__tilt {
   position: relative;
   z-index: 1;
-  transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
-  transition: transform 0.5s var(--ease-swing);
+  transform: translate(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 3px));
+  transition: transform 0.7s var(--ease-swing);
+}
+
+.hero-section::before,
+.hero-section::after {
+  transition: transform 0.9s var(--ease-swing);
+}
+
+/* Both layers are a little oversized so a shifted layer never exposes the hero's edge
+   (the hero clips with overflow: hidden). */
+.hero-section::before {
+  inset: -10px;
+  transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px));
+}
+
+.hero-section::after {
+  top: -12px;
+  right: -16px;
+  height: calc(100% + 24px);
+  transform: translate(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -8px));
 }
 
 /* Tints the blazer photo's bright window background toward the page color on the dark themes,

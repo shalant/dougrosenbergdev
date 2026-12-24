@@ -1,11 +1,9 @@
 // Pointer-following motion: the soft light on [data-spotlight] cards and the
-// hero portrait leaning toward the cursor. Desktop pointers only, and nothing
-// with reduced motion. Loaded once from BaseLayout.astro, which calls
+// hero's pointer parallax (the Bauhaus layers and the portrait shift by different
+// amounts as the cursor moves, so the hero reads as layers at different depths; the
+// CSS decides the distances). Desktop pointers only, and nothing with reduced motion. Loaded once from BaseLayout.astro, which calls
 // DrMotion.init() from its own inline <script>.
 window.DrMotion = (function () {
-    const MAX_TILT_X = 8; // degrees, left/right
-    const MAX_TILT_Y = 6; // degrees, up/down
-
     function spotlight() {
         document.addEventListener('pointermove', (e) => {
             const card = e.target.closest && e.target.closest('[data-spotlight]');
@@ -16,30 +14,30 @@ window.DrMotion = (function () {
         });
     }
 
-    function tilt() {
+    // Sets --px and --py on the hero, each -1 to 1 from the hero's centre. The layers' CSS
+    // multiplies them by its own distance. Replaced a 3D tilt of the portrait (2026-12-23),
+    // which bent the photo; this only translates.
+    function depth() {
         const hero = document.querySelector('.hero-section');
-        const portrait = document.getElementById('heroPortrait');
-        if (!hero || !portrait) return;
+        if (!hero) return;
         let frame = 0;
 
         hero.addEventListener('pointermove', (e) => {
             if (frame) return;
             frame = requestAnimationFrame(() => {
                 frame = 0;
-                const rect = portrait.getBoundingClientRect();
+                const rect = hero.getBoundingClientRect();
                 const clamp = (v) => Math.max(-1, Math.min(1, v));
-                const x = clamp((e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2));
-                const y = clamp((e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2));
-                portrait.style.setProperty('--tilt-x', (x * MAX_TILT_X).toFixed(2) + 'deg');
-                portrait.style.setProperty('--tilt-y', (-y * MAX_TILT_Y).toFixed(2) + 'deg');
+                hero.style.setProperty('--px', clamp((e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)).toFixed(3));
+                hero.style.setProperty('--py', clamp((e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)).toFixed(3));
             });
         });
 
         hero.addEventListener('pointerleave', () => {
             cancelAnimationFrame(frame);
             frame = 0;
-            portrait.style.setProperty('--tilt-x', '0deg');
-            portrait.style.setProperty('--tilt-y', '0deg');
+            hero.style.setProperty('--px', '0');
+            hero.style.setProperty('--py', '0');
         });
     }
 
@@ -47,7 +45,7 @@ window.DrMotion = (function () {
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         spotlight();
-        tilt();
+        depth();
     }
 
     return { init };

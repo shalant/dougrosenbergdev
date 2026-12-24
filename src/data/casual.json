@@ -2,9 +2,9 @@
   "description": "I'm a devoted father of two, and my kids are the best thing I've ever built. Off the keyboard I try to stay in motion, and cooking is how I decompress.",
   "detailOrQuote": "The kids are more impressive than anything in my GitHub.",
   "hobbies": [
-    { "name": "Cycling", "detail": "Lakefront path, fixed gear, all weather" },
-    { "name": "Cooking", "detail": "Weeknight dinners and weekend experiments" },
-    { "name": "Badminton", "detail": "Park district league, Tuesday nights" },
-    { "name": "Legos", "detail": "Technically for the kids" }
+    { "name": "Cycling", "detail": "Lakefront path, fixed gear, all weather", "icon": "bicycle" },
+    { "name": "Cooking", "detail": "Weeknight dinners and weekend experiments", "icon": "pot" },
+    { "name": "Badminton", "detail": "Park district league, Tuesday nights", "icon": "shuttlecock" },
+    { "name": "Legos", "detail": "Technically for the kids", "icon": "brick" }
   ]
 }

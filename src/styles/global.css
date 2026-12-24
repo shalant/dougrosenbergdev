@@ -1611,7 +1611,7 @@ html[data-theme="light"] .dr-theme-scope .casual-description,
 html[data-theme="light"] .dr-theme-scope .music-paragraph,
 html[data-theme="light"] .dr-theme-scope .contact-sub,
 html[data-theme="light"] .dr-theme-scope .site-footer__title,
-html[data-theme="light"] .dr-theme-scope .casual-quote,
+html[data-theme="light"] .dr-theme-scope .casual-kicker,
 html[data-theme="light"] .dr-theme-scope .about-evidence__label {
   color: rgba(var(--text-rgb), 0.85);
 }
@@ -3982,9 +3982,22 @@ html[data-theme="light"] .skills-layer__items .tech-chip__icon[src$="squarespace
   color: rgba(var(--text-rgb), 0.65);
   line-height: 1.7;
   margin: 0;
+}
+
+/* The intro and the one-line aside used to be two italic quotes in two places (the aside sat under
+   the heading, and on a phone stacked above the intro), both about the kids. One block now: the
+   intro, then the aside as its closing line, under a single rule. */
+.casual-lead {
   border-left: 2px solid rgba(var(--accent-rgb), 0.4);
   padding-left: 1.5rem;
   max-width: 760px;
+}
+
+.casual-kicker {
+  margin: 1rem 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  color: rgba(var(--text-rgb), 0.75);
 }
 
 .casual-hobbies {
@@ -4031,16 +4044,6 @@ html[data-theme="light"] .skills-layer__items .tech-chip__icon[src$="squarespace
   font-family: 'Montserrat', sans-serif;
   font-size: 0.9rem;
   color: rgba(var(--text-rgb), 0.75);
-}
-
-.casual-quote {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.1rem;
-  font-style: italic;
-  color: rgba(var(--text-rgb), 0.65);
-  margin: 0;
-  padding-left: 1.5rem;
-  border-left: 1px solid rgba(var(--accent-rgb), 0.2);
 }
 
 @media (max-width: 1100px) {

@@ -3995,18 +3995,25 @@ html[data-theme="light"] .skills-layer__items .tech-chip__icon[src$="squarespace
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 4rem;
-  row-gap: 1.25rem;
+  row-gap: 2.5rem;
 }
 
-/* Interests as a loose, stepped pair of columns with no rules: the page already
-   leans on ruled ledgers (About figures, Friars figures, Skills layers), so this
-   section reads differently on purpose. The right column drops a half step. */
+/* Interests as an even 2x2 grid with no rules: the page already leans on ruled
+   ledgers (About figures, Friars figures, Skills layers), so this section reads
+   differently on purpose. Each one is a monoline icon beside its name and detail;
+   the fixed icon column keeps every name on the same left edge and the same top line
+   across both rows (the stepped layout it replaces was changed on Doug's request, 2026-12-23). */
 .casual-hobby {
-  display: block;
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  column-gap: 1.1rem;
+  align-items: start;
 }
 
-.casual-hobby:nth-child(even) {
-  margin-top: 2.25rem;
+.casual-hobby__icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--accent);
 }
 
 .casual-hobby__name {
@@ -4047,8 +4054,7 @@ html[data-theme="light"] .skills-layer__items .tech-chip__icon[src$="squarespace
 }
 
 @media (max-width: 600px) {
-  .casual-hobbies { grid-template-columns: 1fr; row-gap: 1.1rem; }
-  .casual-hobby:nth-child(even) { margin-top: 0; }
+  .casual-hobbies { grid-template-columns: 1fr; row-gap: 1.6rem; }
 }
 
 /* ============================================================================

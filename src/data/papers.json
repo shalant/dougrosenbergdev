@@ -201,6 +201,18 @@
     },
     {
       "subject": "ux",
+      "name": "Type and design for 2027",
+      "links": [
+        { "title": "How to design font size for older adults (Frontiers in Psychology)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9376262/" },
+        { "title": "Usability for older adults (Nielsen Norman Group)", "url": "https://www.nngroup.com/articles/usability-for-senior-citizens/" },
+        { "title": "The 50 fonts that will shape design in 2027 (Creative Boom)", "url": "https://www.creativeboom.com/inspiration/top-50-fonts-in-2027/" },
+        { "title": "Type Trends 2027 (Blaze Type)", "url": "https://blazetype.eu/blog/type-trends-2027" },
+        { "title": "Wonky, warm and borrowed: graphic design trends for 2027 (Creative Bloq)", "url": "https://www.creativebloq.com/features/wonky-warm-and-borrowed-the-big-graphic-design-trends-for-2027" },
+        { "title": "Pinterest Predicts 2027", "url": "https://business.pinterest.com/pinterest-predicts/" }
+      ]
+    },
+    {
+      "subject": "ux",
       "name": "Accessibility",
       "links": [
         {

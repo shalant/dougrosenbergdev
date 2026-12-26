@@ -109,7 +109,7 @@ test.describe('/reading', () => {
     const page = await ctx.newPage();
     await page.goto('/reading');
     await expect(page.locator('.paper:visible')).toHaveCount(4);
-    await expect(page.locator('.articles a:visible')).toHaveCount(43);
+    await expect(page.locator('.articles a:visible')).toHaveCount(46);
     await ctx.close();
   });
 
@@ -172,14 +172,14 @@ test.describe('/reading', () => {
     }
   });
 
-  test('articles sit in their subject panel: ten groups, forty-three outside links', async ({ page }) => {
+  test('articles sit in their subject panel: ten groups, forty-six outside links', async ({ page }) => {
     await page.goto('/reading');
     await expect(page.locator('.articles h3')).toHaveText(['Releases and deployment', 'Memory and App Service health', 'Type and design for 2027', 'Accessibility', 'CSS and Sass', 'Upgrading to .NET 11', 'Blazor', 'My white papers', 'EF Core and data access', 'Sign-in, cookies and proxies']);
     const links = page.locator('.articles a');
-    await expect(links).toHaveCount(43);
+    await expect(links).toHaveCount(46);
     for (const link of await links.all()) await expect(link).toHaveAttribute('href', /^https:/);
     await topic(page, 'UX and CSS').click();
-    await expect(page.locator('.paper.is-current .articles a')).toHaveCount(11);
+    await expect(page.locator('.paper.is-current .articles a')).toHaveCount(14);
   });
 
   test('links inside a panel resolve (posts and the source)', async ({ page, request }) => {

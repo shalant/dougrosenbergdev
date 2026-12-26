@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The long way home, a photo album app design concept</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/photoalbum/fonts.css">
+<link rel="stylesheet" href="/photoalbum/bar.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:20px/1.45 'Atkinson Hyperlegible Next',Verdana,sans-serif;overflow-x:clip}
+h1,p{margin:0}h1{line-height:1.05;text-wrap:balance}
+button,.b{font:700 20px 'Atkinson Hyperlegible Next',Verdana,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 22px;border:0;border-radius:5px;cursor:pointer}
+.i{flex:none}svg{display:block}
+:focus-visible{outline:4px solid currentColor;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{color-scheme:light}
+body{background:#4a3426;color:#fff4e0;height:100dvh;min-height:640px;display:flex;flex-direction:column}
+#view{flex:1;position:relative;overflow:hidden}
+#view>svg{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;z-index:1;background:#4a3426;padding:22px max(4vw,16px) 18px;display:flex;flex-wrap:wrap;gap:6px 30px;align-items:center;justify-content:space-between}
+h1{font:900 clamp(29px,3.700vw,46px)/1.05 Overpass,'Arial Black',sans-serif;letter-spacing:-.02em}
+#yr{font:900 clamp(40px,5vw,64px)/1 Overpass,'Arial Black',sans-serif;color:#ffc56b;font-variant-numeric:tabular-nums}
+footer{padding:16px max(4vw,16px) 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 26px;align-items:center}
+#say{font-size:22px;min-height:1.450em}#go{background:#ffc56b;color:#2e1d12;min-width:240px}
+label{font-size:19px}input{width:100%;height:44px;accent-color:#ffc56b;display:block}
+@media(max-width:700px){footer{grid-template-columns:1fr}#say{min-height:2.900em}}
+</style>
+</head>
+<body>
+<div class="pa-bar"><a href="/photoalbum/memories/">All five</a><span>Design concept with sample pictures</span></div>
+<header><h1>Your classic memories, brought into 2027</h1><span id="yr" aria-hidden="true">1975</span></header>
+<div id="view"><svg id="s" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A brown station wagon on a road, passing signs with family pictures"></svg></div>
+<footer><button id="go"></button><p id="say" aria-live="polite"></p><label for="t" style="white-space:nowrap">Drag to any year (sample drawings)</label><input id="t" type="range" min="0" max="5" step="0.01" value="0"></footer>
+<script src="/photoalbum/memories/the-long-way-home/app.js"></script>
+</body>
+</html>

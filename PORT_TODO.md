@@ -2,6 +2,16 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## `/photoalbum/` design concepts (2026-12-26, branch `photoalbum-page`)
+
+Added two gallery pages at Doug's request: `/photoalbum/` (12 branding boards and 20 landing pages for the family photo album app) and `/photoalbum/memories/` (five interactive takes on "Your classic memories, brought into 2027"). Text is in `src/data/photoalbum.json`; both pages use `src/components/ConceptGallery.astro`. They are in the sitemap but not in the nav.
+
+- **The 37 concepts are standalone pages in `public/photoalbum/`,** converted once from the Claude artifacts saved in `ui-lab/artifacts/family-album-app/`. They keep their own colors and typefaces on purpose: they are exhibits, so the site's token and type rules do not apply inside them. Each is `noindex` and has a strip linking back.
+- **The CSP is unchanged.** Scripts are files, not inline, and fonts are self-hosted in `public/fonts/photoalbum/` (latin subsets from the `@fontsource` packages, licenses in `LICENSES.txt`). The site forbids framing, so the galleries link to the concepts instead of embedding them.
+- **Phones:** the landing pages were drawn for desktop, so `public/photoalbum/bar.css` restacks them below 700px. The branding boards stay 1280px wide and scale down.
+- **Mock controls** that did nothing (such as "Sign in") have no link, and mock buttons are disabled.
+- Covered by `e2e/photoalbum.spec.ts` and two paths in `e2e/landmarks.spec.ts`.
+
 ## Casual: one lead block instead of two italic quotes, and what was left of the bad-cop costs (2026-12-24, branch `ui-rescore-2026-12-24`)
 
 The 2026-12-24 rescore (good cop 93, bad cop 92, rows in `UI_AUDIT_PLAN.md`) listed four costs. **Fixed:** the Casual intro paragraph and the one-line aside under the heading were two italic quotes about the kids, stacked on a phone. They are now one block under a single rule: the intro, then the aside as a smaller upright Montserrat closing line (`.casual-lead`, `.casual-kicker` in `global.css`; `Casual.astro` renders the data's `detailOrQuote` inside the lead instead of the header). Same wording, nothing added or cut. **Checked:** build, `check:colors`, `check-links`, home spec on Chromium, Mobile Chrome and WebKit (91 passed, 2 skipped); screenshots at 1440 and 390 in dark, light and steel. **Not fixed, on purpose or blocked:** the About paragraph stays dense (Doug left it by choice); the ArborKin strip's labels stay as they are, because a sharper larger retake from the signed-in tab kept catching the rotating tip banner, which named a real family member once, so nothing was saved and the tab was restored; the case-study login, drawer and edit pictures still show the old UI and need Doug (a signed-out session for the login, and a real person's details to mask in the other two).

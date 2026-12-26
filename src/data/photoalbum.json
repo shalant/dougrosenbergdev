@@ -1,0 +1,220 @@
+{
+  "concepts": {
+    "title": "Photo album app",
+    "description": "Design concepts for an app that saves old family photo albums by phone: twelve boards of names and brands, and twenty landing pages.",
+    "subtitle": "Looks for an app that photographs old family albums and saves every picture. These are design concepts with made-up people, not a finished product.",
+    "groups": [
+      {
+        "dir": "branding",
+        "title": "Names and brands",
+        "intro": "Ten names, each with a logo, colors, type and a way of using the app. Who's that, Dialback, Kitchen Table, Flipside and Dear All have buttons that work.",
+        "items": [
+          {
+            "slug": "all-five",
+            "title": "All five",
+            "line": "The first five names side by side."
+          },
+          {
+            "slug": "longroof",
+            "title": "Longroof",
+            "line": "The family wagon, with photographs for windows."
+          },
+          {
+            "slug": "tuckaway",
+            "title": "Tuckaway",
+            "line": "Paper photo corners meet scanner corners."
+          },
+          {
+            "slug": "handmedown",
+            "title": "Handmedown",
+            "line": "One picture, passed from print to phone."
+          },
+          {
+            "slug": "since",
+            "title": "Since",
+            "line": "The date stamp in the corner, with a year that changes."
+          },
+          {
+            "slug": "still-here",
+            "title": "Still Here",
+            "line": "A still photograph, and a pause button."
+          },
+          {
+            "slug": "the-next-five",
+            "title": "The next five",
+            "line": "Five more names, each with its own way in."
+          },
+          {
+            "slug": "whos-that",
+            "title": "Who's That",
+            "line": "The app asks about one person at a time, and you answer out loud."
+          },
+          {
+            "slug": "dialback",
+            "title": "Dialback",
+            "line": "Turn to a year, like tuning a radio."
+          },
+          {
+            "slug": "kitchen-table",
+            "title": "Kitchen Table",
+            "line": "The family sits around one picture and passes it along."
+          },
+          {
+            "slug": "flipside",
+            "title": "Flipside",
+            "line": "Every photo turns over, and the story is on the back."
+          },
+          {
+            "slug": "dear-all",
+            "title": "Dear All",
+            "line": "One picture arrives as a letter, and everyone writes back."
+          }
+        ]
+      },
+      {
+        "dir": "landing-pages",
+        "title": "Landing pages",
+        "intro": "One idea, twenty front doors.",
+        "items": [
+          {
+            "slug": "the-shelf",
+            "title": "The shelf",
+            "line": "Albums as spines. Pick one to save first."
+          },
+          {
+            "slug": "slide-night",
+            "title": "Slide night",
+            "line": "The lights go down and the pictures come up."
+          },
+          {
+            "slug": "the-back-of-the-print",
+            "title": "The back of the print",
+            "line": "A question, and the handwriting that answers it."
+          },
+          {
+            "slug": "the-photo-envelope",
+            "title": "The photo envelope",
+            "line": "Your pictures are ready, with an order slip."
+          },
+          {
+            "slug": "large-print",
+            "title": "Large print",
+            "line": "Three steps in big type."
+          },
+          {
+            "slug": "the-collection",
+            "title": "The collection",
+            "line": "A family portrait hung like a museum piece."
+          },
+          {
+            "slug": "pass-of-light",
+            "title": "Pass of light",
+            "line": "A scanner light lifts photos off the page."
+          },
+          {
+            "slug": "across-the-years",
+            "title": "Across the years",
+            "line": "One timeline, from the first print to now."
+          },
+          {
+            "slug": "leather-and-light",
+            "title": "Leather and light",
+            "line": "The old cover, with something new behind it."
+          },
+          {
+            "slug": "quiet-gallery",
+            "title": "Quiet gallery",
+            "line": "One large picture and very few words."
+          },
+          {
+            "slug": "aqua-blocks",
+            "title": "Aqua blocks",
+            "line": "Rounded blocks, one idea in each."
+          },
+          {
+            "slug": "made-by-hand",
+            "title": "Made by hand",
+            "line": "Tape, corkboard and marker."
+          },
+          {
+            "slug": "bold-blocks",
+            "title": "Bold blocks",
+            "line": "Thick outlines and loud color."
+          },
+          {
+            "slug": "the-card-file",
+            "title": "The card file",
+            "line": "Who, when and where, typed on index cards."
+          },
+          {
+            "slug": "the-film-roll",
+            "title": "The film roll",
+            "line": "Pictures on a strip of film."
+          },
+          {
+            "slug": "darkroom",
+            "title": "Darkroom",
+            "line": "Prints on a line under a red light."
+          },
+          {
+            "slug": "greetings-from-1978",
+            "title": "Greetings from 1978",
+            "line": "A large-letter postcard."
+          },
+          {
+            "slug": "record-sleeve",
+            "title": "Record sleeve",
+            "line": "Seventies rings around a family photo."
+          },
+          {
+            "slug": "constellation",
+            "title": "Constellation",
+            "line": "People as stars, joined by the pictures they share."
+          },
+          {
+            "slug": "the-family-paper",
+            "title": "The family paper",
+            "line": "Your closet makes the front page."
+          }
+        ]
+      }
+    ]
+  },
+  "memories": {
+    "title": "Your classic memories, brought into 2027",
+    "description": "Five interactive takes on one line about old family photos: a slide projector, a road trip, a print you can turn over, a new book and one photo in four places.",
+    "subtitle": "One line, five ways to play with it. All of them work, and all the people in them are made up.",
+    "groups": [
+      {
+        "dir": "memories",
+        "items": [
+          {
+            "slug": "one-photo-four-lives",
+            "title": "One photo, four lives",
+            "line": "The same picture as an album print, on a phone, on a TV and in a new book."
+          },
+          {
+            "slug": "the-long-way-home",
+            "title": "The long way home",
+            "line": "A brown wagon drives from 1975 to 2027. Press Drive on, or drag to any year."
+          },
+          {
+            "slug": "slide-night",
+            "title": "Slide night",
+            "line": "A living room slide projector. It can play your own photos, which never leave your device."
+          },
+          {
+            "slug": "turn-it-over",
+            "title": "Turn it over",
+            "line": "Flip a print and write on the back."
+          },
+          {
+            "slug": "the-updated-book",
+            "title": "The updated book",
+            "line": "Design a cover for a new family album, then open it."
+          }
+        ]
+      }
+    ]
+  }
+}

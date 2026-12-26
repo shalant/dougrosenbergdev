@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The updated book, a photo album app design concept</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/photoalbum/fonts.css">
+<link rel="stylesheet" href="/photoalbum/bar.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:20px/1.45 'Atkinson Hyperlegible Next',Verdana,sans-serif;overflow-x:clip}
+h1,p{margin:0}h1{line-height:1.05;text-wrap:balance}
+button,.b{font:700 20px 'Atkinson Hyperlegible Next',Verdana,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 22px;border:0;border-radius:5px;cursor:pointer}
+.i{flex:none}svg{display:block}
+:focus-visible{outline:4px solid currentColor;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{color-scheme:light}
+body{background:var(--g);color:#24170e;transition:background .4s;min-height:100dvh}
+main{max-width:1240px;margin:auto;padding:30px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.500fr) minmax(300px,1fr);gap:26px 48px;align-items:center}
+h1{grid-column:1/-1;font:400 clamp(33px,4.300vw,52px)/1.05 Caprasimo,Georgia,serif}
+#wrap{padding:10px 18px 26px 6px}
+#book{position:relative;width:100%;aspect-ratio:4/3;container-type:inline-size;filter:drop-shadow(14px 20px 14px #0005)}
+#cover{position:absolute;inset:0;border-radius:4px 10px 10px 4px;overflow:hidden;background:var(--c)}
+#cover::after{content:"";position:absolute;inset:0 auto 0 0;width:6%;background:linear-gradient(90deg,#0004,#0000 60%,#0003 90%,#0000)}
+#cover>svg{position:absolute;inset:0;width:100%;height:100%}
+#win{position:absolute;left:13%;top:10%;width:44%;aspect-ratio:3/2;border:1.300cqw solid #fffaf0;box-shadow:0 2px 8px #0005}#win svg,.pg svg{width:100%;height:100%}
+#name{position:absolute;left:13%;right:6%;bottom:8%;color:var(--t);font:400 9cqw/1 Caprasimo,Georgia,serif;overflow-wrap:anywhere}
+#name small{display:block;font-size:4.600cqw;margin-top:1.500cqw}
+#open{position:absolute;inset:6% 0;display:grid;grid-template-columns:1fr 1fr;background:var(--c);padding:1.200%;border-radius:6px}
+.pg{background:#fffaf0;padding:6%;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:19px;line-height:1.250}
+.pg div{aspect-ratio:3/2}.pg:first-child{box-shadow:inset -22px 0 24px -18px #0006}.pg:last-child{box-shadow:inset 22px 0 24px -18px #0006}
+[hidden]{display:none!important}
+form{display:grid;gap:18px}fieldset{border:0;padding:0;margin:0}legend,form label{font-weight:700;padding:0;margin-bottom:6px;display:block}
+input{width:100%;min-height:54px;font:inherit;padding:8px 14px;border:2px solid #24170e;border-radius:5px;background:#fff;color:#24170e}
+.op{padding:8px 14px;background:#fff;color:#24170e;border:3px solid transparent}.op[aria-pressed=true]{border-color:#24170e}
+.op span{width:26px;height:26px;border-radius:50%}
+.main{background:#24170e;color:#fff}.two{background:#fff;color:#24170e}
+@media(max-width:860px){main{grid-template-columns:1fr}#wrap{padding-left:0}}
+</style>
+</head>
+<body>
+<div class="pa-bar"><a href="/photoalbum/memories/">All five</a><span>Design concept with sample pictures</span></div>
+<main><h1>Your classic memories, brought into 2027</h1>
+<div id="wrap"><div id="book"><div id="cover"></div><div id="open" hidden></div></div></div>
+<form id="f"><div><label for="ti">Title</label><input id="ti" maxlength="28" autocomplete="off"></div><div><label for="ye">Years</label><input id="ye" maxlength="18" autocomplete="off"></div>
+<fieldset><legend>Color</legend><div class="row" id="cs"></div></fieldset><fieldset><legend>Pattern</legend><div class="row" id="ps"></div></fieldset>
+<div class="row"><button type="button" class="main" id="peek"></button><button type="button" class="two" id="mix" data-i="dice">Surprise me</button><button type="button" class="two" id="np" data-i="photo">Next picture</button></div><p>Pictures are sample drawings.</p></form></main>
+<script src="/photoalbum/memories/the-updated-book/app.js"></script>
+</body>
+</html>

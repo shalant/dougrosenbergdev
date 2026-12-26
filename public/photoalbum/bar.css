@@ -1,0 +1,18 @@
+/* The strip on top of every standalone photo album design. */
+.pa-bar{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 16px;background:#fff;color:#1c1c1c;font:19px/1.4 'Atkinson Hyperlegible Next',Verdana,sans-serif}
+.pa-bar a{color:#1c1c1c;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+[data-step]{display:contents}[data-step][hidden]{display:none}
+button:disabled{cursor:default}
+/* The landing pages were drawn for desktop with inline styles, so the phone rules need !important. */
+@media(max-width:700px){
+html:has(.pa-page),.pa-page{overflow-x:clip}
+.pa-page main *{min-width:0}
+.pa-page h1{font-size:min(3rem,9.5vw)!important}
+.pa-page h2{font-size:min(2rem,8vw)!important}
+.pa-page [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+.pa-page [style*="grid-column"]{grid-column:auto!important}
+.pa-page [aria-label="Years"]{flex-wrap:wrap;row-gap:16px}
+.pa-page [aria-label="Years"]>*{flex-basis:25%!important}
+.pa-page [style*="grid-row"]{grid-row:auto!important}
+}
+:fullscreen .pa-bar{display:none}

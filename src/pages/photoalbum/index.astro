@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ConceptGallery from '../../components/ConceptGallery.astro';
+import data from '../../data/photoalbum.json';
+
+const { title, description, subtitle, groups } = data.concepts;
+---
+
+<BaseLayout title={`${title} — Doug Rosenberg`} description={description}>
+  <Header />
+  <main>
+    <ConceptGallery title={title} subtitle={subtitle} groups={groups}>
+      <p class="concepts-more"><a href="/photoalbum/memories/">See five you can play with</a></p>
+    </ConceptGallery>
+  </main>
+  <Footer />
+</BaseLayout>

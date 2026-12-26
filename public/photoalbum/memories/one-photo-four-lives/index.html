@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One photo, four lives, a photo album app design concept</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/photoalbum/fonts.css">
+<link rel="stylesheet" href="/photoalbum/bar.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:20px/1.45 'Atkinson Hyperlegible Next',Verdana,sans-serif;overflow-x:clip}
+h1,p{margin:0}h1{line-height:1.05;text-wrap:balance}
+button,.b{font:700 20px 'Atkinson Hyperlegible Next',Verdana,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 22px;border:0;border-radius:5px;cursor:pointer}
+.i{flex:none}svg{display:block}
+:focus-visible{outline:4px solid currentColor;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{color-scheme:light}
+body{--bg:#26231f;--ink:#fff6e6;background:var(--bg);color:var(--ink);transition:background .7s,color .7s;height:100dvh;min-height:680px;display:flex;flex-direction:column}
+body[data-s="1"]{--bg:#e8702c;--ink:#24120a}body[data-s="2"]{--bg:#5b2333;--ink:#fff0e2}body[data-s="3"]{--bg:#a9c9bd;--ink:#1c2b26}
+header{padding:28px max(5vw,16px) 0;text-align:center}
+h1{font:700 clamp(32px,4.600vw,56px)/1.02 'Familjen Grotesk',Arial,sans-serif;letter-spacing:-.03em}
+#say{font-size:22px;margin-top:10px}
+#st{flex:1;margin:22px 16px;container-type:size;position:relative}
+#fr{--w:min(82cqw,118cqh);--h:calc(var(--w)*.7);position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);transform:translate(-50%,-50%);padding:14px;background:#fffaf0;border-radius:2px;box-shadow:0 14px 34px #0006;transition:all .8s cubic-bezier(.5,.05,.15,1)}
+#ph{width:100%;height:100%;overflow:hidden;border-radius:0;transition:border-radius .8s}#ph svg{width:100%;height:100%}
+[data-s="1"] #fr{--w:min(70cqw,50cqh);--h:calc(var(--w)*1.950);background:#151515;border-radius:38px;padding:11px}[data-s="1"] #ph{border-radius:28px;background:#fffaf0;display:flex;flex-direction:column;justify-content:center;gap:16px}[data-s="1"] #ph svg{height:auto;aspect-ratio:3/2;flex:none}#pc{display:none;color:#24170e;padding:0 14px;font-size:21px;line-height:1.250;text-align:center}[data-s="1"] #pc{display:block}
+[data-s="2"] #fr{--w:min(98cqw,150cqh);--h:calc(var(--w)*.5625);top:46%;background:#0d0d0d;border-radius:8px;padding:9px;box-shadow:0 0 110px #ffb46a77}
+[data-s="3"] #fr{--w:min(38cqw,56cqh);--h:calc(var(--w)*.8);transform:translate(8%,-50%);padding:0;box-shadow:none}
+.x{position:absolute;opacity:0;transition:opacity .4s}
+[data-s="0"] .cor,[data-s="2"] #leg,[data-s="3"] #bk{opacity:1;transition-delay:.45s}
+.cor{width:46px;height:46px;background:#c9893f;clip-path:polygon(0 0,100% 0,0 100%);left:-8px;top:-8px}
+.cor:nth-of-type(2){left:auto;right:-8px;transform:rotate(90deg)}.cor:nth-of-type(3){left:auto;top:auto;right:-8px;bottom:-8px;transform:rotate(180deg)}.cor:nth-of-type(4){top:auto;bottom:-8px;transform:rotate(270deg)}
+#leg{left:50%;top:100%;width:34%;height:16px;transform:translateX(-50%);background:#0d0d0d;border-radius:0 0 10px 10px}
+#bk{left:50%;top:50%;width:min(96cqw,142cqh);aspect-ratio:1.560;transform:translate(-50%,-50%);background:linear-gradient(90deg,#fffaf0 44%,#d9ccb2 50%,#fffaf0 56%);border:9px solid #5a3a26;border-radius:6px;box-shadow:0 14px 30px #0004;color:#24170e;padding:0 53% 0 6%;display:grid;align-content:center;font:700 clamp(19px,4.600cqh,36px)/1.200 'Familjen Grotesk',Arial,sans-serif}
+nav{justify-content:center;padding:0 16px 26px}
+nav button{background:#fff;color:#201611;border:4px solid #fff}nav button[aria-pressed=true]{background:#201611;color:#fff}
+#sw{background:transparent;color:inherit;border-color:currentColor}
+@media(max-width:600px){nav button{flex:1 1 44%;padding:8px}}
+</style>
+</head>
+<body data-s="0">
+<div class="pa-bar"><a href="/photoalbum/memories/">All five</a><span>Design concept with sample pictures</span></div>
+<header><h1>Your classic memories, brought into 2027</h1><p id="say" aria-live="polite"></p></header>
+<div id="st"><div id="bk" class="x"></div><div id="fr"><div id="ph"></div><i class="x cor"></i><i class="x cor"></i><i class="x cor"></i><i class="x cor"></i><span id="leg" class="x"></span></div></div>
+<nav class="row" id="nv"></nav>
+<script src="/photoalbum/memories/one-photo-four-lives/app.js"></script>
+</body>
+</html>

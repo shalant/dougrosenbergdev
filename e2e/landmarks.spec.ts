@@ -8,6 +8,8 @@ const paths = [
   '/chicago-web-design/',
   '/musician-websites/',
   '/reading/',
+  '/photoalbum/',
+  '/photoalbum/memories/',
   '/blog/',
   '/blog/archive/',
   '/webdesign/',

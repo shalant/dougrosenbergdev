@@ -37,7 +37,7 @@
       "imageCaptions": [
         "Hero — the band's real show-flyer art pinned as a full-bleed backdrop, with the real logo and lineup",
         "About — bio and lineup, credited exactly as printed on the show flyer",
-        "About wrap-up into Music — a real YouTube IFrame Player API integration with a custom track list",
+        "Music — a real YouTube IFrame Player API integration with a custom track list",
         "Shows — split-flap date tiles that flip in once per gig; data fetched live from GigSync at build time",
         "Press kit and Book section — downloadable logo/flyer assets and a direct booking email"
       ],
@@ -110,12 +110,12 @@
         "/images/webdesign/dougrosenbergmusic-v2-proto-graded-expand.webp"
       ],
       "imageCaptions": [
-        "Mobile hero — the corner nav collapses to a single hamburger circle and the pitch condenses to fit above the fold",
-        "Desktop hero, live on dougrosenberg.com — corner nav (code, music, bio, awards, contact) and a terminal-style \"> listen now\" prompt in place of a waveform",
-        "Recordings — the four real releases: Better Than TV, Goran Ivanovic Group, Underwater, Folk Tales",
-        "About and Performance — bio, instrument tags, and animated counters for Chicago venues, national/international shows, and artists performed with",
+        "Mobile hero — the corner nav collapses to a single hamburger circle, with the portrait stacked above the album title and both actions",
+        "Desktop hero, live on dougrosenberg.com — the Better Than TV title, corner nav and the four records",
+        "Recordings — three full tracks to play in the page, then the releases",
+        "On the Road — Chicago venues, national and international shows, and the artists performed with",
         "Sheet Music Library — a searchable practice-piece catalog built for private students",
-        "Photo gallery leading into the Booking & Contact section",
+        "In Frame — an auto-playing photo gallery with a thumbnail strip",
         "An earlier pass at the corner-nav hero, before the \"listen now\" prompt and saxophone hover tooltips shipped",
         "Prototype — Tabletop Set + Lead Sheet: the hero photo framed in a retro TV console, nav relabeled with lead-sheet section names (Intro/A/B/C/Coda)",
         "Prototype — Shape + Antenna: the same tabletop frame with an added antenna accent",
@@ -257,9 +257,9 @@
       "imageCaptions": [
         "Sign-in — Google SSO or email/password, invite-only",
         "The tree canvas. Focus person is centered; ancestors flow upward, descendants downward. The Y-axis is a real birth-year timeline — generation gaps render proportionally.",
-        "Detail drawer — vitals, bio & photos without leaving the canvas",
+        "Detail drawer — vitals, relatives and life events without leaving the canvas",
         "Dark mode — single CSS variable swap, persisted to localStorage",
-        "Edit form — relationship pickers with full autocomplete"
+        "Edit page — names, dates and places in one form, with Save pinned at the bottom"
       ],
       "stack": [
         ".NET 11",
@@ -367,7 +367,7 @@
       ],
       "imageCaptions": [
         "Admin leads list. Every contact-form submission from both sites lands here, tagged by business line. Screenshot uses invented sample data.",
-        "Lead detail. Status, company, follow-up date and notes, all behind the admin login. Invented sample data."
+        "Lead detail. Status, company, follow-up date and the message, all behind the admin login. Invented sample data."
       ],
       "stack": [
         ".NET 10",

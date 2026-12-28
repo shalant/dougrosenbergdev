@@ -2,6 +2,12 @@
 
 Working tracker for what's left on the Astro port. See `DESIGN_NOTES.md` for the visual-differentiation pass, and `../PortfolioNov25/.claude/plans/jiggly-hugging-kernighan.md`-derived plan for the original phased roadmap this follows.
 
+## Screenshots retaken (2026-12-27, branch `screenshots-refresh-2026-12-27`)
+
+Retook the pictures for dougrosenberg.com (redesigned), Haxbyte, Guacamayo, this portfolio, ArborKin (all five, plus the homepage strip) and Customer Intake Backend (plus its strip). ArborKin and Customer Intake were shot from clean local clones on throwaway LocalDB databases with invented people and `.example` addresses, so no real family or lead data and nothing to mask; this replaces the masked signed-in captures of 2026-12-23. Captions in `webdesign.json` updated to match. Not retaken: Sonus, Hardware Etc and GigSync (look the same as their pictures), and the deliberately historical ones (dougrosenberg.com v1, the Angular portfolio, the music-site prototypes and earlier hero pass).
+
+**Updated too:** the `dougrosenberg-music-v2` case-study text, which still described five corner icons, the "listen now" prompt and hover tooltips; checked against the `dougrosenbergmusic` source and the live site. **Open:** The Customer Intake lead page heading shows a raw ID (scrolled out of the picture; a fix belongs in that repo).
+
 ## `/photoalbum/` design concepts (2026-12-26, branch `photoalbum-page`)
 
 Added two gallery pages at Doug's request: `/photoalbum/` (12 branding boards and 20 landing pages for the family photo album app) and `/photoalbum/memories/` (five interactive takes on "Your classic memories, brought into 2027"). Text is in `src/data/photoalbum.json`; both pages use `src/components/ConceptGallery.astro`. They are in the sitemap but not in the nav.
